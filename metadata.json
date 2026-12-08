@@ -1,0 +1,6 @@
+{
+  "name": "UCP Bahawalpur Campus – Library Management System",
+  "description": "University of Central Punjab, Bahawalpur Campus — Enterprise Library Management System for catalog governance, physical copy inventory, member directory, circulation, fine ledger, analytics, and AI discovery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
