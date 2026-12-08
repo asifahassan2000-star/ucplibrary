@@ -62,7 +62,7 @@ export const ReportsView: React.FC = () => {
   };
 
   if (loading && !report) {
-    return <div className="p-8 text-center text-xs text-[#737D8A]">Compiling UCP Bahawalpur analytical reports...</div>;
+    return <div className="p-8 text-center text-xs text-[#737D8A]">Compiling UCP–PGC Library Services Portal analytical reports...</div>;
   }
 
   if (error || !report) {

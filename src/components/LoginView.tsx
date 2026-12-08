@@ -45,24 +45,33 @@ export const LoginView: React.FC<LoginViewProps> = ({ onSuccess, onGoToSignUp, s
         <div className="h-full w-28 bg-[#C8102E]" />
       </div>
 
-      <main className="flex-1 flex items-center justify-center px-4 py-12">
-        <div className="w-full max-w-md bg-white border border-[#DCE1E8] rounded-sm shadow-xs overflow-hidden">
-          <div className="bg-[#0A1931] px-8 py-7 text-white border-b border-[#183B65]">
-            <p className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#C8102E]">
-              UNIVERSITY OF CENTRAL PUNJAB
-            </p>
-            <p className="text-sm font-medium tracking-wider uppercase text-slate-200 mt-1">
-              BAHAWALPUR CAMPUS
-            </p>
-            <div className="h-px w-12 bg-white/25 my-3.5" />
-            <h1 className="text-lg font-bold tracking-tight text-white">
-              LIBRARY MANAGEMENT SYSTEM
-            </h1>
+      <main className="relative flex-1 flex items-center justify-center px-4 py-12 bg-[url('https://ik.imagekit.io/Muffins/image%20(7).png?updatedAt=1793090973637')] bg-cover bg-center bg-no-repeat before:content-[''] before:absolute before:inset-0 before:bg-[#0A1931]/55 before:backdrop-blur-[1px]">
+        <div className="relative z-10 w-full max-w-md bg-white border border-[#DCE1E8] rounded-sm shadow-xl overflow-hidden">
+          <div className="bg-[#0A1931] px-7 py-6 text-white border-b border-[#183B65] flex items-center gap-4">
+            <div className="w-16 h-16 rounded-full overflow-hidden bg-[#081B4B] ring-1 ring-white/25 shrink-0">
+              <img
+                src="/assets/aistudio/image_7429e820.png"
+                alt="University of Central Punjab Crest"
+                className="w-full h-full object-cover scale-[1.16]"
+              />
+            </div>
+            <div className="min-w-0">
+              <p className="text-[10px] font-semibold tracking-[0.14em] uppercase text-[#C8102E] leading-snug">
+                UNIVERSITY OF CENTRAL PUNJAB · PUNJAB GROUP OF COLLEGES
+              </p>
+              <p className="text-[11px] font-medium tracking-wider uppercase text-slate-300 mt-0.5">
+                BAHAWALPUR CAMPUS
+              </p>
+              <div className="h-px w-10 bg-white/25 my-2.5" />
+              <h1 className="text-base font-bold tracking-tight text-white leading-tight">
+                UCP–PGC LIBRARY SERVICES PORTAL
+              </h1>
+            </div>
           </div>
 
           <div className="p-8 space-y-6">
             <div>
-              <h2 className="text-sm font-semibold text-[#0A1931]">Sign in to your account.</h2>
+              <h2 className="text-sm font-semibold text-[#0A1931]">Sign in to your institutional account.</h2>
             </div>
 
             {sessionNotice && !error && (
@@ -145,13 +154,13 @@ export const LoginView: React.FC<LoginViewProps> = ({ onSuccess, onGoToSignUp, s
                 onClick={onGoToSignUp}
                 className="text-xs font-medium text-[#183B65] hover:text-[#0A1931] underline cursor-pointer"
               >
-                New campus member? Sign Up
+                New UCP or PGC member? Sign Up
               </button>
             </div>
 
             <div className="border-t border-[#EEF1F5] pt-4 text-center">
               <p className="text-[11px] font-medium text-[#737D8A]">
-                Authorized Users Only | UCP Bahawalpur Campus
+                Authorized Users Only | UCP–PGC Library Services Portal
               </p>
             </div>
           </div>

@@ -1,11 +1,13 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, Eye, EyeOff } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowLeft, ChevronDown, Eye, EyeOff, Search } from 'lucide-react';
 import { api, setStoredToken } from '../services/api';
 import type {
   AcademicConfig,
   CollegeClass,
   DegreeType,
   InstitutionCode,
+  MemberCategory,
+  UcpProgrammeConfig,
   UserRecord,
 } from '../types/library';
 
@@ -14,14 +16,112 @@ interface SignUpViewProps {
   onGoToLogin: (notice?: string) => void;
 }
 
-type CategoryChoice = 'Student' | 'Faculty' | 'Staff';
+const UCP_CATEGORIES: MemberCategory[] = [
+  'UCP Students',
+  'UCP Faculty Members',
+  'UCP Administrative Staff',
+  'UCP Other Authorized Staff',
+];
+
+const PGC_CATEGORIES: MemberCategory[] = [
+  'PGC First Year Students',
+  'PGC Second Year Students',
+  'PGC Faculty Members',
+  'PGC Administrative Staff',
+];
+
+export const SearchableProgrammeSelect: React.FC<{
+  programmes: UcpProgrammeConfig[];
+  value: string;
+  onChange: (prog: UcpProgrammeConfig) => void;
+  id?: string;
+}> = ({ programmes, value, onChange, id = 'su-programme' }) => {
+  const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState('');
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onDocClick = (e: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onDocClick);
+    return () => document.removeEventListener('mousedown', onDocClick);
+  }, []);
+
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    if (!q) return programmes;
+    return programmes.filter((p) => p.name.toLowerCase().includes(q));
+  }, [programmes, search]);
+
+  return (
+    <div ref={containerRef} className="relative">
+      <button
+        id={id}
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        className="w-full px-3 py-2 border border-[#CBD5E1] rounded-sm bg-white text-sm text-left flex items-center justify-between gap-2"
+      >
+        <span className="truncate text-[#1E293B]">{value || 'Select official UCP programme'}</span>
+        <ChevronDown className="w-4 h-4 text-[#737D8A] shrink-0" />
+      </button>
+
+      {open && (
+        <div className="absolute z-40 mt-1 w-full bg-white border border-[#CBD5E1] rounded-sm shadow-lg overflow-hidden">
+          <div className="p-2 border-b border-[#EEF1F5] bg-[#F8FAFC] relative">
+            <Search className="w-3.5 h-3.5 text-[#737D8A] absolute left-4 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              autoFocus
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search programme name..."
+              aria-label="Search official UCP programmes"
+              className="w-full pl-7 pr-2.5 py-1.5 text-xs border border-[#CBD5E1] rounded-xs bg-white"
+            />
+          </div>
+          <ul role="listbox" className="max-h-52 overflow-y-auto divide-y divide-[#EEF1F5] text-xs">
+            {filtered.length === 0 ? (
+              <li className="px-3 py-2.5 text-[#737D8A]">No matching UCP programmes.</li>
+            ) : (
+              filtered.map((prog) => {
+                const selected = prog.name === value;
+                return (
+                  <li key={prog.id}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onChange(prog);
+                        setSearch('');
+                        setOpen(false);
+                      }}
+                      className={`w-full text-left px-3 py-2 hover:bg-[#F8FAFC] ${
+                        selected ? 'bg-[#183B65]/10 font-semibold text-[#0A1931]' : 'text-[#1E293B]'
+                      }`}
+                    >
+                      {prog.name}
+                    </button>
+                  </li>
+                );
+              })
+            )}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+};
 
 export const SignUpView: React.FC<SignUpViewProps> = ({ onSuccess, onGoToLogin }) => {
   const [config, setConfig] = useState<AcademicConfig | null>(null);
   const [loadingConfig, setLoadingConfig] = useState(true);
 
   const [institution, setInstitution] = useState<InstitutionCode>('UCP');
-  const [category, setCategory] = useState<CategoryChoice>('Student');
+  const [memberCategory, setMemberCategory] = useState<MemberCategory>('UCP Students');
 
   // Common account fields
   const [fullName, setFullName] = useState('');
@@ -39,6 +139,7 @@ export const SignUpView: React.FC<SignUpViewProps> = ({ onSuccess, onGoToLogin }
   const [registrationNumber, setRegistrationNumber] = useState('');
 
   // PGC Student fields
+  const [collegeCampus, setCollegeCampus] = useState('Punjab College Bahawalpur Campus');
   const [collegeClass, setCollegeClass] = useState<CollegeClass>('First Year');
   const [pgcAcademicYear, setPgcAcademicYear] = useState('');
   const [subjectGroup, setSubjectGroup] = useState('');
@@ -64,7 +165,6 @@ export const SignUpView: React.FC<SignUpViewProps> = ({ onSuccess, onGoToLogin }
         }
         if (cfg.ucpSemesters.length > 0) setSemester(cfg.ucpSemesters[0]);
         if (cfg.ucpAcademicYears.length > 0) setUcpAcademicYear(cfg.ucpAcademicYears[0]);
-        if (cfg.pgcClasses.length > 0) setCollegeClass(cfg.pgcClasses[0]);
         if (cfg.pgcAcademicYears.length > 0) setPgcAcademicYear(cfg.pgcAcademicYears[0]);
         if (cfg.pgcSubjectGroups.length > 0) setSubjectGroup(cfg.pgcSubjectGroups[0]);
       })
@@ -93,7 +193,6 @@ export const SignUpView: React.FC<SignUpViewProps> = ({ onSuccess, onGoToLogin }
     return config.ucpSemesters;
   }, [config, degreeType]);
 
-  // Synchronize dependent fields cleanly when Degree Type or Programme changes
   const handleDegreeTypeChange = (nextDegree: DegreeType) => {
     setDegreeType(nextDegree);
     if (!config) return;
@@ -108,37 +207,43 @@ export const SignUpView: React.FC<SignUpViewProps> = ({ onSuccess, onGoToLogin }
     }
   };
 
-  const handleProgrammeChange = (progName: string) => {
-    setProgramme(progName);
-    const found = config?.ucpProgrammes.find((p) => p.name === progName);
-    if (found) {
-      setDepartment(found.department);
-    }
+  const handleProgrammeSelect = (prog: UcpProgrammeConfig) => {
+    setProgramme(prog.name);
+    setDepartment(prog.department);
   };
 
   const handleInstitutionChange = (nextInst: InstitutionCode) => {
     setInstitution(nextInst);
-    if (nextInst === 'PGC' && category === 'Staff') {
-      setCategory('Faculty');
+    if (nextInst === 'UCP') {
+      setMemberCategory('UCP Students');
+      setCollegeCampus('Bahawalpur Campus');
+      if (selectedProgrammeObj) setDepartment(selectedProgrammeObj.department);
+    } else {
+      setMemberCategory('PGC First Year Students');
+      setCollegeClass('First Year');
+      setCollegeCampus('Punjab College Bahawalpur Campus');
     }
-    if (nextInst === 'UCP' && category === 'Student' && selectedProgrammeObj) {
+  };
+
+  const handleCategoryChange = (nextCat: MemberCategory) => {
+    setMemberCategory(nextCat);
+    if (nextCat === 'PGC First Year Students') {
+      setCollegeClass('First Year');
+    } else if (nextCat === 'PGC Second Year Students') {
+      setCollegeClass('Second Year');
+    } else if (nextCat === 'UCP Students' && selectedProgrammeObj) {
       setDepartment(selectedProgrammeObj.department);
     }
   };
 
-  const handleCategoryChange = (nextCat: CategoryChoice) => {
-    setCategory(nextCat);
-    if (nextCat === 'Staff') {
-      setInstitution('UCP');
-    }
-    if (nextCat === 'Student' && institution === 'UCP' && selectedProgrammeObj) {
-      setDepartment(selectedProgrammeObj.department);
-    }
-  };
-
-  const isUcpStudent = category === 'Student' && institution === 'UCP';
-  const isPgcStudent = category === 'Student' && institution === 'PGC';
-  const isFacultyOrStaff = category === 'Faculty' || category === 'Staff';
+  const isUcpStudent = memberCategory === 'UCP Students';
+  const isPgcStudent =
+    memberCategory === 'PGC First Year Students' || memberCategory === 'PGC Second Year Students';
+  const isFaculty = memberCategory === 'UCP Faculty Members' || memberCategory === 'PGC Faculty Members';
+  const isAdminStaff =
+    memberCategory === 'UCP Administrative Staff' ||
+    memberCategory === 'UCP Other Authorized Staff' ||
+    memberCategory === 'PGC Administrative Staff';
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -165,8 +270,9 @@ export const SignUpView: React.FC<SignUpViewProps> = ({ onSuccess, onGoToLogin }
         return;
       }
       payload = {
-        accountType: 'UCP Student',
+        accountType: 'UCP Students',
         institution: 'UCP',
+        campus: 'Bahawalpur Campus',
         fullName: fullName.trim(),
         username: username.trim(),
         email: email.trim(),
@@ -189,8 +295,9 @@ export const SignUpView: React.FC<SignUpViewProps> = ({ onSuccess, onGoToLogin }
         return;
       }
       payload = {
-        accountType: 'PGC Student',
+        accountType: memberCategory,
         institution: 'PGC',
+        campus: collegeCampus.trim() || 'Punjab College Bahawalpur Campus',
         fullName: fullName.trim(),
         username: username.trim(),
         email: email.trim(),
@@ -207,8 +314,12 @@ export const SignUpView: React.FC<SignUpViewProps> = ({ onSuccess, onGoToLogin }
         return;
       }
       payload = {
-        accountType: category === 'Staff' ? 'Staff' : 'Faculty',
-        institution: category === 'Staff' ? 'UCP' : institution,
+        accountType: memberCategory,
+        institution,
+        campus:
+          institution === 'PGC'
+            ? collegeCampus.trim() || 'Punjab College Bahawalpur Campus'
+            : 'Bahawalpur Campus',
         fullName: fullName.trim(),
         username: username.trim(),
         email: email.trim(),
@@ -242,6 +353,8 @@ export const SignUpView: React.FC<SignUpViewProps> = ({ onSuccess, onGoToLogin }
     }
   };
 
+  const categoryOptions = institution === 'UCP' ? UCP_CATEGORIES : PGC_CATEGORIES;
+
   return (
     <div className="min-h-screen bg-[#F5F6F8] flex flex-col">
       <div className="h-1.5 w-full bg-[#0A1931] relative">
@@ -252,11 +365,11 @@ export const SignUpView: React.FC<SignUpViewProps> = ({ onSuccess, onGoToLogin }
         <div className="w-full max-w-2xl bg-white border border-[#DCE1E8] rounded-sm shadow-xs overflow-hidden">
           <div className="bg-[#0A1931] px-8 py-6 text-white border-b border-[#183B65] flex flex-wrap items-center justify-between gap-4">
             <div>
-              <p className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#C8102E]">
-                UNIVERSITY OF CENTRAL PUNJAB · BAHAWALPUR CAMPUS
+              <p className="text-[11px] font-semibold tracking-[0.15em] uppercase text-[#C8102E]">
+                UCP–PGC LIBRARY SERVICES PORTAL · BAHAWALPUR
               </p>
               <h1 className="text-lg font-bold tracking-tight text-white mt-1">
-                LIBRARY MEMBERSHIP REGISTRATION
+                INSTITUTIONAL MEMBERSHIP REGISTRATION
               </h1>
             </div>
             <button
@@ -283,8 +396,8 @@ export const SignUpView: React.FC<SignUpViewProps> = ({ onSuccess, onGoToLogin }
                   </div>
                 )}
 
-                {/* Institution & Category Selector */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#F8FAFC] border border-[#DCE1E8] p-4 rounded-sm">
+                {/* Institution & Member Category Selector */}
+                <div className="space-y-4 bg-[#F8FAFC] border border-[#DCE1E8] p-4 rounded-sm">
                   <div className="space-y-1.5">
                     <label className="block font-semibold text-[#0A1931]">Institution</label>
                     <div className="grid grid-cols-2 gap-2">
@@ -299,34 +412,30 @@ export const SignUpView: React.FC<SignUpViewProps> = ({ onSuccess, onGoToLogin }
                               : 'bg-white text-[#1E293B] border-[#CBD5E1] hover:border-[#183B65]'
                           }`}
                         >
-                          {inst === 'UCP' ? 'UCP University' : 'PGC College'}
+                          {inst === 'UCP'
+                            ? 'University of Central Punjab (UCP)'
+                            : 'Punjab Group of Colleges (PGC)'}
                         </button>
                       ))}
                     </div>
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="block font-semibold text-[#0A1931]">Member Category</label>
-                    <div className="grid grid-cols-3 gap-2">
-                      {(['Student', 'Faculty', 'Staff'] as CategoryChoice[]).map((cat) => {
-                        const disabled = institution === 'PGC' && cat === 'Staff';
-                        return (
-                          <button
-                            key={cat}
-                            type="button"
-                            disabled={disabled}
-                            onClick={() => handleCategoryChange(cat)}
-                            className={`py-2 px-2 border rounded-sm font-medium transition-colors disabled:opacity-40 ${
-                              category === cat
-                                ? 'bg-[#183B65] text-white border-[#183B65]'
-                                : 'bg-white text-[#1E293B] border-[#CBD5E1] hover:border-[#183B65]'
-                            }`}
-                          >
-                            {cat}
-                          </button>
-                        );
-                      })}
-                    </div>
+                    <label htmlFor="su-member-category" className="block font-semibold text-[#0A1931]">
+                      Member Category ({institution})
+                    </label>
+                    <select
+                      id="su-member-category"
+                      value={memberCategory}
+                      onChange={(e) => handleCategoryChange(e.target.value as MemberCategory)}
+                      className="w-full px-3 py-2 border border-[#CBD5E1] rounded-sm bg-white text-sm text-[#0A1931] font-medium"
+                    >
+                      {categoryOptions.map((cat) => (
+                        <option key={cat} value={cat}>
+                          {cat}
+                        </option>
+                      ))}
+                    </select>
                   </div>
                 </div>
 
@@ -372,7 +481,7 @@ export const SignUpView: React.FC<SignUpViewProps> = ({ onSuccess, onGoToLogin }
                   </div>
                   <div>
                     <label htmlFor="su-phone" className="block font-medium text-[#1E293B] mb-1">
-                      Contact Number
+                      Contact Details (Phone)
                     </label>
                     <input
                       id="su-phone"
@@ -385,7 +494,7 @@ export const SignUpView: React.FC<SignUpViewProps> = ({ onSuccess, onGoToLogin }
                   </div>
                 </div>
 
-                {/* 1. Dynamic UCP University Student Fields */}
+                {/* 1. Dynamic UCP University Student Fields (Searchable Programme Dropdown) */}
                 {isUcpStudent && (
                   <div className="border-t border-[#EEF1F5] pt-5 space-y-4">
                     <h2 className="text-xs font-bold uppercase tracking-wider text-[#183B65]">
@@ -409,20 +518,14 @@ export const SignUpView: React.FC<SignUpViewProps> = ({ onSuccess, onGoToLogin }
 
                       <div>
                         <label htmlFor="su-programme" className="block font-medium text-[#1E293B] mb-1">
-                          Programme
+                          Programme (Searchable Official UCP List)
                         </label>
-                        <select
+                        <SearchableProgrammeSelect
                           id="su-programme"
+                          programmes={programmesForDegree}
                           value={selectedProgrammeObj?.name || ''}
-                          onChange={(e) => handleProgrammeChange(e.target.value)}
-                          className="w-full px-3 py-2 border border-[#CBD5E1] rounded-sm bg-white text-sm"
-                        >
-                          {programmesForDegree.map((p) => (
-                            <option key={p.id} value={p.name}>
-                              {p.name}
-                            </option>
-                          ))}
-                        </select>
+                          onChange={handleProgrammeSelect}
+                        />
                       </div>
 
                       <div>
@@ -482,7 +585,7 @@ export const SignUpView: React.FC<SignUpViewProps> = ({ onSuccess, onGoToLogin }
                         <input
                           id="su-reg-no"
                           required
-                          placeholder="e.g. BWP-BSCS-2025-118"
+                          placeholder="e.g. BWP-BSCS-2026-118"
                           value={registrationNumber}
                           onChange={(e) => setRegistrationNumber(e.target.value)}
                           className="w-full px-3 py-2 border border-[#CBD5E1] rounded-sm text-sm font-mono"
@@ -492,13 +595,26 @@ export const SignUpView: React.FC<SignUpViewProps> = ({ onSuccess, onGoToLogin }
                   </div>
                 )}
 
-                {/* 2. Dynamic PGC College Student Fields (No Semester Fields) */}
+                {/* 2. Dynamic PGC College Student Fields (No University Semester Fields) */}
                 {isPgcStudent && config && (
                   <div className="border-t border-[#EEF1F5] pt-5 space-y-4">
                     <h2 className="text-xs font-bold uppercase tracking-wider text-[#183B65]">
-                      PGC College Academic Details
+                      PGC College Student Registration Details
                     </h2>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="sm:col-span-2">
+                        <label htmlFor="su-pgc-campus" className="block font-medium text-[#1E293B] mb-1">
+                          College Name / Campus
+                        </label>
+                        <input
+                          id="su-pgc-campus"
+                          required
+                          value={collegeCampus}
+                          onChange={(e) => setCollegeCampus(e.target.value)}
+                          className="w-full px-3 py-2 border border-[#CBD5E1] rounded-sm text-sm"
+                        />
+                      </div>
+
                       <div>
                         <label htmlFor="su-pgc-class" className="block font-medium text-[#1E293B] mb-1">
                           Class
@@ -506,7 +622,13 @@ export const SignUpView: React.FC<SignUpViewProps> = ({ onSuccess, onGoToLogin }
                         <select
                           id="su-pgc-class"
                           value={collegeClass}
-                          onChange={(e) => setCollegeClass(e.target.value as CollegeClass)}
+                          onChange={(e) => {
+                            const nextCls = e.target.value as CollegeClass;
+                            setCollegeClass(nextCls);
+                            setMemberCategory(
+                              nextCls === 'Second Year' ? 'PGC Second Year Students' : 'PGC First Year Students'
+                            );
+                          }}
                           className="w-full px-3 py-2 border border-[#CBD5E1] rounded-sm bg-white text-sm"
                         >
                           {config.pgcClasses.map((cls) => (
@@ -570,11 +692,13 @@ export const SignUpView: React.FC<SignUpViewProps> = ({ onSuccess, onGoToLogin }
                   </div>
                 )}
 
-                {/* 3. Dynamic Faculty and Staff Fields (No Student Class / Semester Fields) */}
-                {isFacultyOrStaff && (
+                {/* 3. Dynamic Faculty and Administrative Staff Fields (Strictly Separated, No Student Class/Semester) */}
+                {(isFaculty || isAdminStaff) && (
                   <div className="border-t border-[#EEF1F5] pt-5 space-y-4">
                     <h2 className="text-xs font-bold uppercase tracking-wider text-[#183B65]">
-                      {category === 'Staff' ? 'Library Staff Employment Details' : 'Faculty Appointment Details'}
+                      {isAdminStaff
+                        ? `${institution} Administrative & Authorized Staff Details`
+                        : `${institution} Faculty Appointment Details`}
                     </h2>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                       <div>
@@ -584,7 +708,7 @@ export const SignUpView: React.FC<SignUpViewProps> = ({ onSuccess, onGoToLogin }
                         <input
                           id="su-staff-dept"
                           required
-                          placeholder="e.g. Computer Science"
+                          placeholder={isAdminStaff ? 'e.g. Central Library / Registrar' : 'e.g. Computer Science'}
                           value={department}
                           onChange={(e) => setDepartment(e.target.value)}
                           className="w-full px-3 py-2 border border-[#CBD5E1] rounded-sm text-sm"
@@ -598,7 +722,7 @@ export const SignUpView: React.FC<SignUpViewProps> = ({ onSuccess, onGoToLogin }
                         <input
                           id="su-designation"
                           required
-                          placeholder={category === 'Staff' ? 'e.g. Assistant Librarian' : 'e.g. Assistant Professor'}
+                          placeholder={isAdminStaff ? 'e.g. Assistant Librarian' : 'e.g. Assistant Professor'}
                           value={designation}
                           onChange={(e) => setDesignation(e.target.value)}
                           className="w-full px-3 py-2 border border-[#CBD5E1] rounded-sm text-sm"
@@ -612,16 +736,16 @@ export const SignUpView: React.FC<SignUpViewProps> = ({ onSuccess, onGoToLogin }
                         <input
                           id="su-emp-id"
                           required
-                          placeholder="e.g. BWP-EMP-2026-019"
+                          placeholder={institution === 'PGC' ? 'e.g. PGC-EMP-2026-019' : 'e.g. BWP-EMP-2026-019'}
                           value={employeeId}
                           onChange={(e) => setEmployeeId(e.target.value)}
                           className="w-full px-3 py-2 border border-[#CBD5E1] rounded-sm text-sm font-mono"
                         />
                       </div>
                     </div>
-                    {category === 'Staff' && (
+                    {isAdminStaff && (
                       <p className="text-[11px] text-[#737D8A]">
-                        Note: Staff registrations remain pending until activated by a System Administrator.
+                        Note: Administrative staff registrations remain pending until activated by a System Administrator.
                       </p>
                     )}
                   </div>
@@ -659,14 +783,14 @@ export const SignUpView: React.FC<SignUpViewProps> = ({ onSuccess, onGoToLogin }
                   disabled={submitting}
                   className="w-full py-2.5 px-4 bg-[#0A1931] hover:bg-[#183B65] disabled:opacity-60 text-white text-sm font-medium rounded-sm transition-colors cursor-pointer"
                 >
-                  {submitting ? 'Creating Account...' : 'Complete Sign Up'}
+                  {submitting ? 'Creating Account...' : 'Complete Registration'}
                 </button>
               </form>
             )}
 
             <div className="border-t border-[#EEF1F5] pt-4 text-center">
               <p className="text-[11px] font-medium text-[#737D8A]">
-                Authorized Users Only | UCP Bahawalpur Campus
+                Authorized Users Only | UCP–PGC Library Services Portal
               </p>
             </div>
           </div>

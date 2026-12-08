@@ -4,9 +4,10 @@ import { api } from '../services/api';
 import type { RecommendationItem, SmartSearchResponse, UserRecord } from '../types/library';
 
 const SAMPLE_QUERIES = [
-  'Recent computer science books on distributed systems or algorithms available on shelf',
-  'Circuit design or signal processing textbooks in Electrical Engineering',
-  'Management, finance, or corporate law books published after 2010',
+  'Find First Year Physics books.',
+  'Find Second Year English books.',
+  'Find books for ADP Artificial Intelligence.',
+  'Find reference books for BS Computer Science.',
 ];
 
 export const SmartSearchView: React.FC = () => {
@@ -47,7 +48,7 @@ export const SmartSearchView: React.FC = () => {
         <div>
           <h3 className="text-sm font-semibold text-[#0A1931]">Natural-Language Smart Book Search</h3>
           <p className="text-xs text-[#737D8A]">
-            Describe your research or course topic in plain English. Queries are mapped strictly to live UCP Bahawalpur Campus holdings.
+            Describe a course, UCP programme, PGC intermediate class, or research topic in plain English. Results strictly respect your UCP–PGC borrowing eligibility and live shelf holdings.
           </p>
         </div>
 
@@ -64,7 +65,7 @@ export const SmartSearchView: React.FC = () => {
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="e.g. Undergraduate algorithms or software engineering books available now..."
+              placeholder="e.g. Find First Year Physics books or BS Computer Science reference titles..."
               aria-label="Natural language search query"
               className="w-full pl-9 pr-3 py-2 text-xs border border-[#CBD5E1] rounded-sm bg-white text-[#1E293B]"
             />
@@ -112,14 +113,18 @@ export const SmartSearchView: React.FC = () => {
             <p className="font-semibold text-[#0A1931]">Interpreted Query Constraints</p>
             <p className="text-[#737D8A]">{response.filters.reasoning}</p>
             <p className="font-mono text-[#183B65]">
-              Keywords: {response.filters.keywords.join(', ') || 'All'} · Category: {response.filters.category || 'Any'} ·
-              Min Year: {response.filters.minYear ?? 'Any'} · Available Only: {response.filters.availableOnly ? 'Yes' : 'No'}
+              Keywords: {response.filters.keywords.join(', ') || 'All'} · Institution:{' '}
+              {response.filters.institution || 'Permitted Scope'} · Class:{' '}
+              {response.filters.collegeClass || 'Any'} · Programme:{' '}
+              {response.filters.programme || 'Any'} · Degree: {response.filters.degreeType || 'Any'} · Collection:{' '}
+              {response.filters.collectionType || 'Any'} · Available Only:{' '}
+              {response.filters.availableOnly ? 'Yes' : 'No'}
             </p>
           </div>
 
           {response.results.length === 0 ? (
             <div className="bg-white border border-[#DCE1E8] rounded-sm p-8 text-center text-xs text-[#737D8A]">
-              No catalog titles matched those interpreted constraints. Try broadening your natural-language description.
+              No permitted catalog titles matched those interpreted constraints. Try broadening your natural-language description.
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -128,7 +133,7 @@ export const SmartSearchView: React.FC = () => {
                   <div className="space-y-1.5">
                     <div className="flex items-baseline justify-between gap-2 text-xs">
                       <span className="font-mono text-[#183B65]">
-                        {book.callNumber} · {book.shelfLocation}
+                        [{book.institutionCodes.join('+')}] {book.callNumber} · {book.shelfLocation}
                       </span>
                       <span className={`font-medium ${book.availableCopies > 0 ? 'text-[#16A34A]' : 'text-[#D97706]'}`}>
                         {book.availableCopies}/{book.totalCopies} available
@@ -137,6 +142,8 @@ export const SmartSearchView: React.FC = () => {
                     <h4 className="text-sm font-semibold text-[#0A1931]">{book.title}</h4>
                     <p className="text-xs text-[#737D8A]">
                       {book.authors} · {book.category} · {book.publicationYear}
+                      {book.collegeClass ? ` · ${book.collegeClass}` : ''}
+                      {book.degreeType ? ` · ${book.degreeType}` : ''}
                     </p>
                     <p className="text-xs text-[#1E293B] leading-relaxed">{book.summary}</p>
                   </div>
@@ -194,6 +201,13 @@ export const RecommendationsView: React.FC<{ user: UserRecord }> = ({ user }) =>
     }
   };
 
+  const academicFocus =
+    user.programme
+      ? `${user.programme}${user.semester ? ` (${user.semester})` : ''}`
+      : user.collegeClass
+        ? `${user.collegeClass}${user.subjectGroup ? ` · ${user.subjectGroup}` : ''}`
+        : user.designation || user.department;
+
   return (
     <div className="space-y-6">
       <div className="bg-white border border-[#DCE1E8] rounded-sm p-5 flex flex-wrap items-center justify-between gap-4">
@@ -202,7 +216,7 @@ export const RecommendationsView: React.FC<{ user: UserRecord }> = ({ user }) =>
             Academic Recommendations for {user.fullName}
           </h3>
           <p className="text-xs text-[#737D8A] mt-0.5">
-            Tailored for {user.department} ({user.memberCategory}) from UCP Bahawalpur holdings ({borrowedCount} prior borrowed titles).
+            Tailored for [{user.institution}] {user.memberCategory} · {academicFocus} from permitted UCP–PGC holdings ({borrowedCount} prior borrowed titles).
           </p>
         </div>
         <button
@@ -238,7 +252,10 @@ export const RecommendationsView: React.FC<{ user: UserRecord }> = ({ user }) =>
             <div key={rec.bookId} className="bg-white border border-[#DCE1E8] rounded-sm p-5 space-y-3 flex flex-col justify-between">
               <div className="space-y-1.5">
                 <div className="flex items-baseline justify-between gap-2 text-xs">
-                  <span className="font-medium text-[#C8102E]">{rec.matchBasis}</span>
+                  <span className="font-medium text-[#C8102E]">
+                    {rec.institutionCodes?.length ? `[${rec.institutionCodes.join('+')}] ` : ''}
+                    {rec.matchBasis}
+                  </span>
                   <span className={`font-medium ${rec.availableCopies > 0 ? 'text-[#16A34A]' : 'text-[#D97706]'}`}>
                     {rec.availableCopies}/{rec.totalCopies} available
                   </span>

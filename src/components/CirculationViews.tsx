@@ -10,6 +10,42 @@ import type {
   UserRecord,
 } from '../types/library';
 
+export const CirculationDeskView: React.FC<{ user: UserRecord; initialMode?: 'issue' | 'return' }> = ({
+  user,
+  initialMode = 'issue',
+}) => {
+  const [mode, setMode] = useState<'issue' | 'return'>(initialMode);
+
+  useEffect(() => {
+    setMode(initialMode);
+  }, [initialMode]);
+
+  return (
+    <div className="space-y-5">
+      <div className="bg-white border border-[#DCE1E8] rounded-sm p-2 inline-flex items-center gap-1.5 text-xs">
+        <button
+          onClick={() => setMode('issue')}
+          className={`px-4 py-1.5 rounded-xs font-medium transition-colors ${
+            mode === 'issue' ? 'bg-[#0A1931] text-white' : 'text-[#737D8A] hover:text-[#0A1931]'
+          }`}
+        >
+          Issue Books
+        </button>
+        <button
+          onClick={() => setMode('return')}
+          className={`px-4 py-1.5 rounded-xs font-medium transition-colors ${
+            mode === 'return' ? 'bg-[#0A1931] text-white' : 'text-[#737D8A] hover:text-[#0A1931]'
+          }`}
+        >
+          Return &amp; Renew Books
+        </button>
+      </div>
+
+      {mode === 'issue' ? <IssueBooksView user={user} /> : <ReturnBooksView user={user} />}
+    </div>
+  );
+};
+
 export const IssueBooksView: React.FC<{ user: UserRecord }> = ({ user }) => {
   const canProcessDesk = isStaffRole(user.role);
   const [loans, setLoans] = useState<EnrichedLoan[]>([]);
@@ -81,7 +117,14 @@ export const IssueBooksView: React.FC<{ user: UserRecord }> = ({ user }) => {
       books.flatMap((b) =>
         b.copies
           .filter((c) => c.status === 'Available' || c.status === 'Reserved')
-          .map((c) => ({ ...c, bookTitle: b.title, shelfLocation: c.shelfLocation }))
+          .map((c) => ({
+            ...c,
+            bookTitle: b.title,
+            shelfLocation: c.shelfLocation,
+            institutionCodes: b.institutionCodes,
+            collegeClass: b.collegeClass,
+            isFacultyReference: b.isFacultyReference,
+          }))
       ),
     [books]
   );
@@ -122,9 +165,9 @@ export const IssueBooksView: React.FC<{ user: UserRecord }> = ({ user }) => {
           {/* Issue Form */}
           <section className="lg:col-span-8 bg-white border border-[#DCE1E8] rounded-sm p-5 space-y-4">
             <div className="border-b border-[#EEF1F5] pb-3">
-              <h3 className="text-sm font-semibold text-[#0A1931]">Issue Book to Member</h3>
+              <h3 className="text-sm font-semibold text-[#0A1931]">Issue Book to UCP or PGC Member</h3>
               <p className="text-xs text-[#737D8A]">
-                Verify member standing, physical copy availability, issue date, and policy-derived due date.
+                Verifies institutional eligibility, PGC class policies, copy availability, and lending quotas.
               </p>
             </div>
 
@@ -140,7 +183,7 @@ export const IssueBooksView: React.FC<{ user: UserRecord }> = ({ user }) => {
                   >
                     {members.map((m) => (
                       <option key={m.id} value={m.id}>
-                        {m.universityCode} · {m.fullName} ({m.memberCategory})
+                        [{m.institution}] {m.universityCode} · {m.fullName} ({m.memberCategory})
                       </option>
                     ))}
                   </select>
@@ -157,7 +200,7 @@ export const IssueBooksView: React.FC<{ user: UserRecord }> = ({ user }) => {
                     <option value={0}>Select an available physical copy...</option>
                     {availableCopies.map((c) => (
                       <option key={c.id} value={c.id}>
-                        {c.barcode} · {c.bookTitle} ({c.status})
+                        [{c.institutionCodes.join('+')}{c.collegeClass ? ` · ${c.collegeClass}` : ''}] {c.barcode} · {c.bookTitle} ({c.status})
                       </option>
                     ))}
                   </select>
@@ -201,13 +244,16 @@ export const IssueBooksView: React.FC<{ user: UserRecord }> = ({ user }) => {
           {/* Pre-Issue Verification Panel */}
           <aside className="lg:col-span-4 bg-white border border-[#DCE1E8] rounded-sm p-5 space-y-4 text-xs">
             <h3 className="text-sm font-semibold text-[#0A1931] border-b border-[#EEF1F5] pb-3">
-              Eligibility &amp; Availability Verification
+              Eligibility &amp; Policy Verification
             </h3>
             {selectedMember && (
               <div className="space-y-2">
                 <p className="font-semibold text-[#0A1931]">{selectedMember.fullName}</p>
+                <p className="text-[#183B65] font-medium">
+                  {selectedMember.institution} · {selectedMember.memberCategory}
+                </p>
                 <p className="text-[#737D8A]">
-                  {selectedMember.memberCategory} · {selectedMember.registrationNumber}
+                  {selectedMember.programme || selectedMember.collegeClass || selectedMember.designation || selectedMember.department} · {selectedMember.registrationNumber}
                 </p>
                 <div className="bg-[#F8FAFC] border border-[#DCE1E8] rounded-sm p-3 space-y-1.5">
                   <div className="flex justify-between">
@@ -251,7 +297,10 @@ export const IssueBooksView: React.FC<{ user: UserRecord }> = ({ user }) => {
             {selectedCopy && (
               <div className="border-t border-[#EEF1F5] pt-3 space-y-1">
                 <p className="font-semibold text-[#0A1931]">Selected Copy Verification</p>
-                <p className="font-mono text-[#183B65]">{selectedCopy.barcode}</p>
+                <p className="font-mono text-[#183B65]">
+                  {selectedCopy.barcode} · {selectedCopy.institutionCodes.join('+')}
+                  {selectedCopy.collegeClass ? ` (${selectedCopy.collegeClass})` : ''}
+                </p>
                 <p className="text-[#1E293B]">{selectedCopy.bookTitle}</p>
                 <p className="text-[#737D8A]">
                   {selectedCopy.branch} · {selectedCopy.shelfLocation}
@@ -263,7 +312,7 @@ export const IssueBooksView: React.FC<{ user: UserRecord }> = ({ user }) => {
         </div>
       ) : (
         <div className="bg-white border border-[#DCE1E8] rounded-sm p-5 text-xs text-[#737D8A]">
-          To borrow a physical book at UCP Bahawalpur Campus, present your library card at the Circulation Desk. Below are your active loans.
+          To borrow a physical book at UCP–PGC Library Services Portal, present your library card at the Circulation Desk. Below are your active loans.
         </div>
       )}
 
@@ -281,7 +330,7 @@ export const IssueBooksView: React.FC<{ user: UserRecord }> = ({ user }) => {
                 <tr className="border-b border-[#DCE1E8] bg-[#F8FAFC] font-semibold text-[#737D8A]">
                   <th className="py-2.5 px-4">Barcode</th>
                   <th className="py-2.5 px-4">Book Title</th>
-                  <th className="py-2.5 px-4">Member</th>
+                  <th className="py-2.5 px-4">Member &amp; Institution</th>
                   <th className="py-2.5 px-4">Issue Date</th>
                   <th className="py-2.5 px-4">Due Date</th>
                   <th className="py-2.5 px-4">Status</th>
@@ -293,7 +342,7 @@ export const IssueBooksView: React.FC<{ user: UserRecord }> = ({ user }) => {
                     <td className="py-2.5 px-4 font-mono text-[#0A1931] whitespace-nowrap">{loan.barcode}</td>
                     <td className="py-2.5 px-4 font-medium text-[#0A1931]">{loan.bookTitle}</td>
                     <td className="py-2.5 px-4 text-[#1E293B]">
-                      {loan.memberName} ({loan.registrationNumber})
+                      <span className="font-mono text-[#183B65]">[{loan.memberInstitution}]</span> {loan.memberName} ({loan.registrationNumber})
                     </td>
                     <td className="py-2.5 px-4 font-mono tabular-nums text-[#737D8A]">{formatShortDate(loan.issuedAt)}</td>
                     <td className="py-2.5 px-4 font-mono tabular-nums text-[#1E293B]">{formatShortDate(loan.dueAt)}</td>
@@ -464,7 +513,7 @@ export const ReturnBooksView: React.FC<{ user: UserRecord }> = ({ user }) => {
                 <tr className="border-b border-[#DCE1E8] bg-[#F8FAFC] font-semibold text-[#737D8A]">
                   <th className="py-2.5 px-4">Barcode</th>
                   <th className="py-2.5 px-4">Book Title</th>
-                  <th className="py-2.5 px-4">Member</th>
+                  <th className="py-2.5 px-4">Member &amp; Institution</th>
                   <th className="py-2.5 px-4">Issue Date</th>
                   <th className="py-2.5 px-4">Due Date</th>
                   <th className="py-2.5 px-4">Return / Overdue</th>
@@ -479,8 +528,12 @@ export const ReturnBooksView: React.FC<{ user: UserRecord }> = ({ user }) => {
                       <td className="py-3 px-4 font-mono text-[#0A1931] whitespace-nowrap">{loan.barcode}</td>
                       <td className="py-3 px-4 font-medium text-[#0A1931] max-w-[200px] truncate">{loan.bookTitle}</td>
                       <td className="py-3 px-4 text-[#1E293B]">
-                        <p>{loan.memberName}</p>
-                        <p className="font-mono text-[11px] text-[#737D8A]">{loan.registrationNumber}</p>
+                        <p>
+                          <span className="font-mono text-[#183B65]">[{loan.memberInstitution}]</span> {loan.memberName}
+                        </p>
+                        <p className="font-mono text-[11px] text-[#737D8A]">
+                          {loan.memberCategory} · {loan.registrationNumber}
+                        </p>
                       </td>
                       <td className="py-3 px-4 font-mono tabular-nums text-[#737D8A] whitespace-nowrap">
                         {formatShortDate(loan.issuedAt)}
@@ -615,7 +668,7 @@ export const ReservationsView: React.FC<{ user: UserRecord }> = ({ user }) => {
             >
               {books.map((b) => (
                 <option key={b.id} value={b.id}>
-                  {b.title} ({b.availableCopies}/{b.totalCopies} available)
+                  [{b.institutionCodes.join('+')}] {b.title} ({b.availableCopies}/{b.totalCopies} available)
                 </option>
               ))}
             </select>
@@ -630,7 +683,7 @@ export const ReservationsView: React.FC<{ user: UserRecord }> = ({ user }) => {
               >
                 {members.map((m) => (
                   <option key={m.id} value={m.id}>
-                    {m.universityCode} · {m.fullName}
+                    [{m.institution}] {m.universityCode} · {m.fullName}
                   </option>
                 ))}
               </select>
@@ -669,7 +722,7 @@ export const ReservationsView: React.FC<{ user: UserRecord }> = ({ user }) => {
                 <tr key={r.id} className="hover:bg-[#F8FAFC]">
                   <td className="py-3 px-4 font-medium text-[#0A1931]">{r.bookTitle}</td>
                   <td className="py-3 px-4 text-[#1E293B]">
-                    {r.memberName} ({r.memberCode})
+                    <span className="font-mono text-[#183B65]">[{r.memberInstitution}]</span> {r.memberName} ({r.memberCode})
                   </td>
                   <td className="py-3 px-4 font-mono text-[#183B65]">{r.assignedBarcode || 'Queued'}</td>
                   <td className="py-3 px-4 font-mono tabular-nums text-[#737D8A]">{formatShortDate(r.requestedAt)}</td>

@@ -41,7 +41,7 @@ export const DashboardView: React.FC<{ user: UserRecord; onNavigate: (tab: strin
   if (error || !data) {
     return (
       <div className="bg-white border border-[#C8102E]/30 rounded-sm p-6 text-sm text-[#C8102E] space-y-3">
-        <p>{error || 'Unable to load UCP Bahawalpur Campus library metrics.'}</p>
+        <p>{error || 'Unable to load UCP–PGC Library Services Portal metrics.'}</p>
         <button
           onClick={loadDashboard}
           className="px-3.5 py-1.5 text-xs font-medium bg-[#0A1931] text-white rounded-sm"
@@ -68,21 +68,25 @@ export const DashboardView: React.FC<{ user: UserRecord; onNavigate: (tab: strin
   const maxCategoryCopies = Math.max(1, ...categoryBreakdown.map((c) => c.copies));
 
   const kpiCards = [
-    { label: 'Total Book Titles', value: String(kpis.totalBookTitles), sub: 'Active catalogued titles', tone: 'text-[#0A1931]' },
+    { label: 'Total Book Titles', value: String(kpis.totalBookTitles), sub: 'UCP & PGC active titles', tone: 'text-[#0A1931]' },
     { label: 'Total Physical Copies', value: String(kpis.totalPhysicalCopies), sub: 'Barcoded library holdings', tone: 'text-[#0A1931]' },
     { label: 'Available Copies', value: String(kpis.availableCopies), sub: 'Ready on shelf for issue', tone: 'text-[#16A34A]' },
     { label: 'Issued Books', value: String(kpis.issuedBooks), sub: 'Copies currently on loan', tone: 'text-[#183B65]' },
-    { label: 'Registered Members', value: String(kpis.registeredMembers), sub: 'UCP & authorized college patrons', tone: 'text-[#0A1931]' },
+    { label: 'Registered Members', value: String(kpis.registeredMembers), sub: 'UCP & PGC active patrons', tone: 'text-[#0A1931]' },
     { label: 'Active Loans', value: String(kpis.activeLoans), sub: 'Open circulation agreements', tone: 'text-[#183B65]' },
     { label: 'Overdue Books', value: String(kpis.overdueBooks), sub: 'Past configured due date', tone: kpis.overdueBooks > 0 ? 'text-[#C8102E]' : 'text-[#0A1931]' },
     { label: 'Outstanding Fines', value: formatMoney(kpis.outstandingFinesPaisa), sub: `Total Fine Collection: ${formatMoney(kpis.fineCollectionPaisa)}`, tone: kpis.outstandingFinesPaisa > 0 ? 'text-[#C8102E]' : 'text-[#0A1931]' },
   ];
 
+  const isPgcStudent =
+    user.memberCategory === 'PGC First Year Students' || user.memberCategory === 'PGC Second Year Students';
+
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <p className="text-xs text-[#737D8A]">
-          Signed in as <span className="font-semibold text-[#0A1931]">{user.fullName}</span> · {user.memberCategory} · Live database totals
+          Signed in as <span className="font-semibold text-[#0A1931]">{user.fullName}</span> · {user.institution} ·{' '}
+          {user.memberCategory} · Live database totals
         </p>
         <button
           onClick={loadDashboard}
@@ -93,14 +97,14 @@ export const DashboardView: React.FC<{ user: UserRecord; onNavigate: (tab: strin
         </button>
       </div>
 
-      {/* Member's Own Academic / Employment Profile Strip (Student & Faculty) */}
+      {/* Member's Own Academic / Employment Profile Strip */}
       {!isStaffRole(user.role) && (
         <section className="bg-white border border-[#DCE1E8] rounded-sm p-4">
           <div className="flex flex-wrap items-center justify-between gap-4 text-xs">
             <div>
-              <p className="font-semibold text-[#0A1931]">Academic Profile</p>
+              <p className="font-semibold text-[#0A1931]">Institutional Academic Profile</p>
               <p className="text-[#737D8A] mt-0.5">
-                {user.memberCategory === 'UCP Student' && (
+                {user.memberCategory === 'UCP Students' && (
                   <>
                     UCP University · {user.degreeType || 'Undergraduate'} ·{' '}
                     <span className="font-medium text-[#183B65]">{user.programme || user.department}</span> ·{' '}
@@ -108,16 +112,17 @@ export const DashboardView: React.FC<{ user: UserRecord; onNavigate: (tab: strin
                     {user.academicYear ? ` · ${user.academicYear}` : ''} · Department of {user.department}
                   </>
                 )}
-                {user.memberCategory === 'Authorized College Student' && (
+                {isPgcStudent && (
                   <>
-                    PGC College · <span className="font-medium text-[#183B65]">{user.collegeClass || 'First Year'}</span> ·{' '}
+                    {user.campus || 'PGC College'} ·{' '}
+                    <span className="font-medium text-[#183B65]">{user.collegeClass || 'First Year'}</span> ·{' '}
                     {user.subjectGroup || user.department} · Academic Year{' '}
                     <span className="font-mono text-[#0A1931]">{user.academicYear || '—'}</span>
                   </>
                 )}
-                {user.role === 'Teacher' && (
+                {user.role === 'Faculty' && (
                   <>
-                    {user.institution || 'UCP'} · {user.designation || 'Faculty Member'} · Department of{' '}
+                    {user.institution || 'UCP'} Faculty · {user.designation || 'Faculty Member'} · Department of{' '}
                     {user.department} · Employee ID{' '}
                     <span className="font-mono text-[#0A1931]">{user.employeeId || user.registrationNumber}</span>
                   </>
@@ -197,10 +202,10 @@ export const DashboardView: React.FC<{ user: UserRecord; onNavigate: (tab: strin
               <p className="text-xs text-[#737D8A]">Physical copy holdings and shelf availability</p>
             </div>
             <button
-              onClick={() => onNavigate('catalogue')}
+              onClick={() => onNavigate(isPgcStudent ? 'pgc-first-year' : 'ucp-undergrad')}
               className="text-xs font-medium text-[#183B65] hover:text-[#0A1931]"
             >
-              Open Catalogue
+              Open Collection
             </button>
           </div>
           <div className="space-y-3">
@@ -232,10 +237,10 @@ export const DashboardView: React.FC<{ user: UserRecord; onNavigate: (tab: strin
           <div className="px-5 py-3.5 border-b border-[#EEF1F5] flex items-center justify-between">
             <h3 className="text-sm font-semibold text-[#0A1931]">Recently Issued Books</h3>
             <button
-              onClick={() => onNavigate('issue-books')}
+              onClick={() => onNavigate('issue-return')}
               className="text-xs font-medium text-[#183B65] hover:text-[#0A1931]"
             >
-              Issue Desk
+              Issue &amp; Return Desk
             </button>
           </div>
           <div className="overflow-x-auto">
@@ -253,7 +258,9 @@ export const DashboardView: React.FC<{ user: UserRecord; onNavigate: (tab: strin
                   <tr key={tx.id} className="hover:bg-[#F8FAFC]">
                     <td className="py-2.5 px-4 font-mono text-[#1E293B] whitespace-nowrap">{tx.barcode}</td>
                     <td className="py-2.5 px-4 font-medium text-[#0A1931] max-w-[180px] truncate">{tx.bookTitle}</td>
-                    <td className="py-2.5 px-4 text-[#737D8A] whitespace-nowrap">{tx.memberName}</td>
+                    <td className="py-2.5 px-4 text-[#737D8A] whitespace-nowrap">
+                      {tx.memberName} ({tx.memberInstitution})
+                    </td>
                     <td className="py-2.5 px-4 font-mono tabular-nums text-[#737D8A] whitespace-nowrap">
                       {formatShortDate(tx.dueAt)}
                     </td>

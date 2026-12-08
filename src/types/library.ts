@@ -1,11 +1,15 @@
-export type Role = 'Admin' | 'Librarian' | 'Teacher' | 'Student';
+export type Role = 'Admin' | 'Librarian' | 'Faculty' | 'Student';
+
 export type MemberCategory =
-  | 'UCP Student'
-  | 'UCP Faculty Member'
-  | 'Librarian'
-  | 'Authorized College Student'
-  | 'Authorized College Faculty'
-  | 'System Administrator';
+  | 'UCP Students'
+  | 'UCP Faculty Members'
+  | 'UCP Administrative Staff'
+  | 'UCP Other Authorized Staff'
+  | 'PGC First Year Students'
+  | 'PGC Second Year Students'
+  | 'PGC Faculty Members'
+  | 'PGC Administrative Staff';
+
 export type AccountStatus = 'Active' | 'Suspended' | 'Archived';
 export type CopyCondition = 'New' | 'Good' | 'Fair' | 'Damaged';
 export type CopyStatus = 'Available' | 'Loaned' | 'Reserved' | 'Maintenance' | 'Lost';
@@ -19,12 +23,72 @@ export type InstitutionCode = 'UCP' | 'PGC';
 export type DegreeType = 'Undergraduate' | 'Associate Degree';
 export type CollegeClass = 'First Year' | 'Second Year';
 
+export interface InstitutionRecord {
+  id: number;
+  code: InstitutionCode;
+  name: string;
+  campusName: string;
+  shortLabel: string;
+  active: boolean;
+  createdAt: string;
+}
+
+export interface MemberCategoryRecord {
+  id: number;
+  code: string;
+  name: MemberCategory;
+  institutionCode: InstitutionCode;
+  defaultRole: Role;
+  sortOrder: number;
+}
+
+export interface DepartmentRecord {
+  id: number;
+  code: string;
+  name: string;
+  institutionCode: InstitutionCode;
+}
+
+export interface CollegeClassRecord {
+  id: number;
+  name: CollegeClass;
+  institutionCode: 'PGC';
+  sortOrder: number;
+}
+
 export interface UcpProgrammeConfig {
   id: string;
   name: string;
   degreeType: DegreeType;
   department: string;
+  departmentId?: number;
   requiresAcademicYear: boolean;
+}
+
+export interface AcademicProfileRecord {
+  userId: number;
+  institutionId: number;
+  memberCategoryId: number;
+  departmentId: number;
+  programmeId: string | null;
+  collegeClassId: number | null;
+  degreeType?: DegreeType;
+  semester?: string;
+  academicYear?: string;
+  subjectGroup?: string;
+  campus?: string;
+  designation?: string;
+  employeeId?: string;
+}
+
+export interface BookInstitutionLink {
+  bookId: number;
+  institutionId: number;
+}
+
+export interface BookProgrammeLink {
+  bookId: number;
+  programmeId: string;
 }
 
 export interface AcademicConfig {
@@ -47,9 +111,11 @@ export interface UserRecord {
   memberCategory: MemberCategory;
   status: AccountStatus;
   department: string;
-  institution?: InstitutionCode;
+  institution: InstitutionCode;
+  campus?: string;
   degreeType?: DegreeType;
   programme?: string;
+  programmeId?: string;
   semester?: string;
   academicYear?: string;
   collegeClass?: CollegeClass;
@@ -71,10 +137,16 @@ export interface Book {
   publisher: string;
   publicationYear: number;
   edition: string;
+  subject?: string;
   category: string;
   callNumber: string;
   shelfLocation: string;
   language: string;
+  collegeClass?: CollegeClass | null;
+  degreeType?: DegreeType | null;
+  isGeneral?: boolean;
+  isFacultyReference?: boolean;
+  isResearchReference?: boolean;
   replacementCostPaisa: number;
   currency: CurrencyCode;
   summary: string;
@@ -99,6 +171,9 @@ export interface BookWithAvailability extends Book {
   loanedCopies: number;
   reservedCopies: number;
   copies: BookCopy[];
+  institutionCodes: InstitutionCode[];
+  programmeIds: string[];
+  programmeNames: string[];
 }
 
 export interface Loan {
@@ -118,11 +193,14 @@ export interface Loan {
 export interface EnrichedLoan extends Loan {
   bookTitle: string;
   bookCallNumber: string;
+  bookInstitutionCodes: InstitutionCode[];
+  bookCollegeClass?: CollegeClass | null;
   barcode: string;
   memberName: string;
   memberCode: string;
   registrationNumber: string;
   memberCategory: MemberCategory;
+  memberInstitution: InstitutionCode;
   memberRole: Role;
   isOverdue: boolean;
   overdueDays: number;
@@ -143,6 +221,7 @@ export interface EnrichedReservation extends Reservation {
   bookCallNumber: string;
   memberName: string;
   memberCode: string;
+  memberInstitution: InstitutionCode;
   assignedBarcode: string | null;
 }
 
@@ -176,6 +255,7 @@ export interface EnrichedFine extends Fine {
   balancePaisa: number;
   memberName: string;
   memberCode: string;
+  memberInstitution: InstitutionCode;
   bookTitle: string;
   barcode: string;
   payments: (PaymentTransaction & { processedByName: string })[];
@@ -237,6 +317,27 @@ export interface AuditEvent {
   createdAt: string;
 }
 
+export interface InstitutionAnalytics {
+  ucpMembers: number;
+  pgcMembers: number;
+  ucpBooksTitles: number;
+  ucpBooksCopies: number;
+  pgcBooksTitles: number;
+  pgcBooksCopies: number;
+  firstYearTitles: number;
+  firstYearCopies: number;
+  firstYearAvailable: number;
+  secondYearTitles: number;
+  secondYearCopies: number;
+  secondYearAvailable: number;
+  ucpActiveLoans: number;
+  ucpTotalLoans: number;
+  pgcActiveLoans: number;
+  pgcTotalLoans: number;
+  ucpFineCollectionPaisa: number;
+  pgcFineCollectionPaisa: number;
+}
+
 export interface DashboardPayload {
   kpis: {
     totalBookTitles: number;
@@ -272,6 +373,7 @@ export interface DashboardPayload {
     ucpBySemester: { semester: string; count: number }[];
     pgcByCohort: { collegeClass: string; subjectGroup: string; academicYear: string; count: number }[];
   };
+  institutionAnalytics?: InstitutionAnalytics;
 }
 
 export interface ReportsPayload {
@@ -291,6 +393,11 @@ export interface ReportsPayload {
 export interface SmartSearchResponse {
   filters: {
     keywords: string[];
+    institution?: InstitutionCode;
+    collegeClass?: CollegeClass;
+    programme?: string;
+    degreeType?: DegreeType;
+    collectionType?: string;
     category?: string;
     minYear?: number;
     availableOnly: boolean;
@@ -307,6 +414,7 @@ export interface RecommendationItem {
   callNumber: string;
   availableCopies: number;
   totalCopies: number;
+  institutionCodes: InstitutionCode[];
   explanation: string;
   matchBasis: string;
 }
@@ -332,5 +440,13 @@ export interface AdminOverviewPayload {
     migrationPolicyApplied: string | null;
   };
   recentAdminAuditLogs: AuditEvent[];
+  institutionAnalytics: InstitutionAnalytics;
 }
 
+export interface InstitutionDirectoryPayload {
+  institutions: InstitutionRecord[];
+  memberCategories: MemberCategoryRecord[];
+  departments: DepartmentRecord[];
+  collegeClasses: CollegeClassRecord[];
+  programmes: UcpProgrammeConfig[];
+}

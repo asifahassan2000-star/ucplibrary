@@ -3,18 +3,22 @@ import {
   ArrowLeftRight,
   BarChart3,
   Bell,
-  BookCheck,
   BookOpen,
   BookmarkCheck,
   Bot,
   Boxes,
+  Building2,
   Compass,
+  FolderKanban,
+  GraduationCap,
+  Layers,
   LayoutDashboard,
+  Library,
   LogOut,
   Menu,
   Receipt,
-  SearchCode,
   Settings,
+  ShieldCheck,
   Users,
   X,
 } from 'lucide-react';
@@ -26,141 +30,312 @@ import { AdminDashboardView } from './components/AdminDashboardView';
 import { DashboardView } from './components/DashboardView';
 import { BookInventoryView, BooksView } from './components/BooksView';
 import { MembersView } from './components/MembersView';
-import { IssueBooksView, ReservationsView, ReturnBooksView } from './components/CirculationViews';
+import { CirculationDeskView, ReservationsView } from './components/CirculationViews';
 import { FinesView } from './components/FinesView';
 import { AiAssistantView } from './components/AiAssistantView';
 import { RecommendationsView, SmartSearchView } from './components/DiscoveryViews';
 import { ReportsView, SettingsView } from './components/ReportsAndSettingsViews';
+import { AcademicProgrammesView, InstitutionManagementView } from './components/AdminGovernanceViews';
+
+type NavGroup = 'TOP' | 'UNIVERSITY LIBRARY' | 'COLLEGE LIBRARY' | 'LIBRARY OPERATIONS' | 'ADMINISTRATION';
 
 type NavId =
   | 'dashboard'
-  | 'catalogue'
-  | 'inventory'
+  | 'ucp-undergrad'
+  | 'ucp-adp'
+  | 'ucp-programme'
+  | 'ucp-general-research'
+  | 'ucp-faculty'
+  | 'pgc-first-year'
+  | 'pgc-second-year'
+  | 'pgc-inventory'
   | 'members'
-  | 'issue-books'
-  | 'return-books'
+  | 'issue-return'
   | 'reservations'
   | 'fines'
+  | 'reports'
   | 'ai-assistant'
+  | 'user-management'
+  | 'academic-programmes'
+  | 'institution-management'
+  | 'library-settings'
+  // Backward-compatible route aliases
+  | 'catalogue'
+  | 'inventory'
+  | 'issue-books'
+  | 'return-books'
   | 'smart-search'
   | 'recommendations'
-  | 'reports'
   | 'settings';
 
 interface SidebarItem {
   id: NavId;
+  group: NavGroup;
   label: string;
   pageTitle: string;
   subtitle: string;
   icon: React.ComponentType<{ className?: string }>;
   roles: Role[];
+  hiddenInSidebar?: boolean;
 }
+
+const ALL_ROLES: Role[] = ['Admin', 'Librarian', 'Faculty', 'Student'];
+const STAFF_ROLES: Role[] = ['Admin', 'Librarian'];
 
 const SIDEBAR_ITEMS: SidebarItem[] = [
   {
     id: 'dashboard',
+    group: 'TOP',
     label: 'Dashboard',
-    pageTitle: 'Executive Library Dashboard',
-    subtitle: 'UCP Bahawalpur Campus catalog totals, monthly circulation, and operational summary',
+    pageTitle: 'UCP–PGC Library Services Portal',
+    subtitle: 'Integrated University of Central Punjab & Punjab Group of Colleges library overview',
     icon: LayoutDashboard,
-    roles: ['Admin', 'Librarian', 'Teacher', 'Student'],
+    roles: ALL_ROLES,
   },
+  // UNIVERSITY LIBRARY
   {
-    id: 'catalogue',
-    label: 'Book Catalogue',
-    pageTitle: 'Book Catalogue',
-    subtitle: 'Bibliographic records, ISBN metadata, shelf locations, and availability counts',
+    id: 'ucp-undergrad',
+    group: 'UNIVERSITY LIBRARY',
+    label: 'Undergraduate Books',
+    pageTitle: 'UCP Undergraduate Books',
+    subtitle: 'Curated textbooks and scholarly holdings for UCP Undergraduate degree programmes',
     icon: BookOpen,
-    roles: ['Admin', 'Librarian', 'Teacher', 'Student'],
+    roles: ALL_ROLES,
   },
   {
-    id: 'inventory',
-    label: 'Book Inventory',
-    pageTitle: 'Physical Book Inventory',
-    subtitle: 'Barcoded copy tracking across campus wings, shelf locations, and physical condition',
-    icon: Boxes,
-    roles: ['Admin', 'Librarian', 'Teacher', 'Student'],
+    id: 'ucp-adp',
+    group: 'UNIVERSITY LIBRARY',
+    label: 'Associate Degree Books',
+    pageTitle: 'UCP Associate Degree Books',
+    subtitle: 'Holdings supporting UCP Associate Degree (ADP / ADS) programmes',
+    icon: Layers,
+    roles: ALL_ROLES,
   },
+  {
+    id: 'ucp-programme',
+    group: 'UNIVERSITY LIBRARY',
+    label: 'Programme Catalogue',
+    pageTitle: 'UCP Programme Catalogue',
+    subtitle: 'Browse holdings mapped to the 25 official UCP Undergraduate and Associate Degree programmes',
+    icon: GraduationCap,
+    roles: ALL_ROLES,
+  },
+  {
+    id: 'ucp-general-research',
+    group: 'UNIVERSITY LIBRARY',
+    label: 'General & Research',
+    pageTitle: 'General Academic & Research Collection',
+    subtitle: 'Cross-disciplinary General Academic holdings and Research & Reference works',
+    icon: Library,
+    roles: ALL_ROLES,
+  },
+  {
+    id: 'ucp-faculty',
+    group: 'UNIVERSITY LIBRARY',
+    label: 'Faculty Collection',
+    pageTitle: 'Faculty Reference Collection',
+    subtitle: 'Restricted instructional and faculty-designated academic reference resources',
+    icon: ShieldCheck,
+    roles: ['Admin', 'Librarian', 'Faculty'],
+  },
+  // COLLEGE LIBRARY
+  {
+    id: 'pgc-first-year',
+    group: 'COLLEGE LIBRARY',
+    label: 'First Year Books',
+    pageTitle: 'PGC First Year Books',
+    subtitle: 'Punjab Group of Colleges Intermediate Part-I textbooks and study guides',
+    icon: BookOpen,
+    roles: ALL_ROLES,
+  },
+  {
+    id: 'pgc-second-year',
+    group: 'COLLEGE LIBRARY',
+    label: 'Second Year Books',
+    pageTitle: 'PGC Second Year Books',
+    subtitle: 'Punjab Group of Colleges Intermediate Part-II textbooks and board preparation titles',
+    icon: Layers,
+    roles: ALL_ROLES,
+  },
+  {
+    id: 'pgc-inventory',
+    group: 'COLLEGE LIBRARY',
+    label: 'College Inventory',
+    pageTitle: 'PGC College Library Inventory',
+    subtitle: 'College book inventory, subject categories, search, and issue & return records',
+    icon: Boxes,
+    roles: ALL_ROLES,
+  },
+  // LIBRARY OPERATIONS
   {
     id: 'members',
+    group: 'LIBRARY OPERATIONS',
     label: 'Members',
-    pageTitle: 'Library Member Directory',
-    subtitle: 'UCP students, faculty, librarians, and authorized college member accounts',
+    pageTitle: 'Institutional Member Directory',
+    subtitle: 'UCP and PGC students, faculty members, administrative staff, and borrowing profiles',
     icon: Users,
-    roles: ['Admin', 'Librarian', 'Teacher', 'Student'],
+    roles: ALL_ROLES,
   },
   {
-    id: 'issue-books',
-    label: 'Issue Books',
-    pageTitle: 'Issue Books',
-    subtitle: 'Member eligibility verification, copy availability check, and loan checkout',
+    id: 'issue-return',
+    group: 'LIBRARY OPERATIONS',
+    label: 'Issue & Return',
+    pageTitle: 'Circulation Desk — Issue & Return',
+    subtitle: 'Member eligibility checks, collection access verification, checkout, return, and renewals',
     icon: ArrowLeftRight,
-    roles: ['Admin', 'Librarian', 'Teacher', 'Student'],
-  },
-  {
-    id: 'return-books',
-    label: 'Return Books',
-    pageTitle: 'Return Books',
-    subtitle: 'Loan check-in, overdue status calculation, fine assessment preview, and renewals',
-    icon: BookCheck,
-    roles: ['Admin', 'Librarian', 'Teacher', 'Student'],
+    roles: ALL_ROLES,
   },
   {
     id: 'reservations',
+    group: 'LIBRARY OPERATIONS',
     label: 'Reservations',
     pageTitle: 'Reservations & Hold Queue',
-    subtitle: 'Queued patron reservations and shelf pickup readiness tracking',
+    subtitle: 'Queued patron holds and shelf pickup readiness across UCP and PGC holdings',
     icon: BookmarkCheck,
-    roles: ['Admin', 'Librarian', 'Teacher', 'Student'],
+    roles: ALL_ROLES,
   },
   {
     id: 'fines',
-    label: 'Fine Management',
-    pageTitle: 'Fine Management',
-    subtitle: 'Overdue assessments, settlement recording, and official payment receipts',
+    group: 'LIBRARY OPERATIONS',
+    label: 'Fines',
+    pageTitle: 'Fine Management (PKR)',
+    subtitle: 'Overdue assessments, settlement recording in PKR (Rs.), and official receipts',
     icon: Receipt,
-    roles: ['Admin', 'Librarian', 'Teacher', 'Student'],
-  },
-  {
-    id: 'ai-assistant',
-    label: 'AI Library Assistant',
-    pageTitle: 'AI Library Assistant',
-    subtitle: 'Academic reference guidance grounded in UCP Bahawalpur Campus holdings',
-    icon: Bot,
-    roles: ['Admin', 'Librarian', 'Teacher', 'Student'],
-  },
-  {
-    id: 'smart-search',
-    label: 'Smart Book Search',
-    pageTitle: 'Smart Book Search',
-    subtitle: 'Natural-language discovery mapped directly to available campus holdings',
-    icon: SearchCode,
-    roles: ['Admin', 'Librarian', 'Teacher', 'Student'],
-  },
-  {
-    id: 'recommendations',
-    label: 'Recommendations',
-    pageTitle: 'Academic Recommendations',
-    subtitle: 'Personalized book suggestions tailored to your department and reading history',
-    icon: Compass,
-    roles: ['Admin', 'Librarian', 'Teacher', 'Student'],
+    roles: ALL_ROLES,
   },
   {
     id: 'reports',
-    label: 'Reports & Analytics',
-    pageTitle: 'Reports & Analytics',
-    subtitle: 'Department utilization, overdue aging analysis, and CSV/PDF export',
+    group: 'LIBRARY OPERATIONS',
+    label: 'Reports',
+    pageTitle: 'Reports & Institutional Analytics',
+    subtitle: 'Department utilization, overdue aging exposure in PKR, and CSV/PDF export',
     icon: BarChart3,
-    roles: ['Admin', 'Librarian'],
+    roles: STAFF_ROLES,
+  },
+  {
+    id: 'ai-assistant',
+    group: 'LIBRARY OPERATIONS',
+    label: 'AI Assistant',
+    pageTitle: 'AI Library Assistant & Discovery',
+    subtitle: 'Reference guidance, natural-language book search, and personalized recommendations',
+    icon: Bot,
+    roles: ALL_ROLES,
+  },
+  // ADMINISTRATION
+  {
+    id: 'user-management',
+    group: 'ADMINISTRATION',
+    label: 'User Management',
+    pageTitle: 'User Management & Role Governance',
+    subtitle: 'Approve pending registrations, enforce role separation, and update academic profiles',
+    icon: ShieldCheck,
+    roles: ['Admin'],
+  },
+  {
+    id: 'academic-programmes',
+    group: 'ADMINISTRATION',
+    label: 'Academic Programmes',
+    pageTitle: 'Academic Programmes Directory',
+    subtitle: 'Official 12 Undergraduate & 13 Associate Degree UCP programmes and PGC cohort classes',
+    icon: FolderKanban,
+    roles: STAFF_ROLES,
+  },
+  {
+    id: 'institution-management',
+    group: 'ADMINISTRATION',
+    label: 'Institution Management',
+    pageTitle: 'Institution & Department Governance',
+    subtitle: 'UCP & PGC institutional registry, 8 official member categories, and departments',
+    icon: Building2,
+    roles: ['Admin'],
+  },
+  {
+    id: 'library-settings',
+    group: 'ADMINISTRATION',
+    label: 'Library Settings',
+    pageTitle: 'Configurable Policies & Library Settings',
+    subtitle: 'PKR borrowing limits, overdue rates, campus branches, and academic configuration',
+    icon: Settings,
+    roles: ALL_ROLES,
+  },
+  // Route aliases (hidden from sidebar, kept for direct URL navigation)
+  {
+    id: 'catalogue',
+    group: 'UNIVERSITY LIBRARY',
+    label: 'Book Catalogue',
+    pageTitle: 'Unified Book Catalogue',
+    subtitle: 'All bibliographic holdings across UCP and PGC collections',
+    icon: BookOpen,
+    roles: ALL_ROLES,
+    hiddenInSidebar: true,
+  },
+  {
+    id: 'inventory',
+    group: 'COLLEGE LIBRARY',
+    label: 'Physical Inventory',
+    pageTitle: 'Physical Copy Inventory',
+    subtitle: 'Barcoded physical copies across campus shelves and condition audit',
+    icon: Boxes,
+    roles: ALL_ROLES,
+    hiddenInSidebar: true,
+  },
+  {
+    id: 'issue-books',
+    group: 'LIBRARY OPERATIONS',
+    label: 'Issue Books',
+    pageTitle: 'Issue Books',
+    subtitle: 'Loan checkout with UCP–PGC borrowing rule enforcement',
+    icon: ArrowLeftRight,
+    roles: ALL_ROLES,
+    hiddenInSidebar: true,
+  },
+  {
+    id: 'return-books',
+    group: 'LIBRARY OPERATIONS',
+    label: 'Return Books',
+    pageTitle: 'Return & Renew Books',
+    subtitle: 'Loan check-in, PKR overdue fine assessment, and renewals',
+    icon: ArrowLeftRight,
+    roles: ALL_ROLES,
+    hiddenInSidebar: true,
+  },
+  {
+    id: 'smart-search',
+    group: 'LIBRARY OPERATIONS',
+    label: 'Smart Book Search',
+    pageTitle: 'Smart Book Search',
+    subtitle: 'Natural-language discovery mapped to permitted holdings',
+    icon: Bot,
+    roles: ALL_ROLES,
+    hiddenInSidebar: true,
+  },
+  {
+    id: 'recommendations',
+    group: 'LIBRARY OPERATIONS',
+    label: 'Recommendations',
+    pageTitle: 'Academic Recommendations',
+    subtitle: 'Personalized suggestions tailored to your institution, programme, and reading history',
+    icon: Compass,
+    roles: ALL_ROLES,
+    hiddenInSidebar: true,
   },
   {
     id: 'settings',
-    label: 'Settings',
-    pageTitle: 'Configurable Policies & System Settings',
-    subtitle: 'Adjustable borrowing limits, fine rules, and UCP Bahawalpur Campus defaults',
+    group: 'ADMINISTRATION',
+    label: 'Library Settings',
+    pageTitle: 'Configurable Policies & Library Settings',
+    subtitle: 'PKR borrowing limits, overdue rates, campus branches, and academic configuration',
     icon: Settings,
-    roles: ['Admin', 'Librarian', 'Teacher', 'Student'],
+    roles: ALL_ROLES,
+    hiddenInSidebar: true,
   },
+];
+
+const SIDEBAR_GROUPS: NavGroup[] = [
+  'UNIVERSITY LIBRARY',
+  'COLLEGE LIBRARY',
+  'LIBRARY OPERATIONS',
+  'ADMINISTRATION',
 ];
 
 interface AppNotification {
@@ -173,14 +348,14 @@ interface AppNotification {
 function getRoleBasePath(role: Role): string {
   if (role === 'Admin') return '/admin';
   if (role === 'Librarian') return '/librarian';
-  if (role === 'Teacher') return '/faculty';
+  if (role === 'Faculty') return '/faculty';
   return '/student';
 }
 
 function getRoleDisplayTitle(role: Role): string {
   if (role === 'Admin') return 'Administrator';
   if (role === 'Librarian') return 'Librarian';
-  if (role === 'Teacher') return 'Faculty';
+  if (role === 'Faculty') return 'Faculty';
   return 'Student';
 }
 
@@ -329,7 +504,7 @@ export default function App() {
           list.push({
             id: 'notif-fines',
             title: `${unpaid.length} Unsettled Fine Account${unpaid.length > 1 ? 's' : ''}`,
-            detail: `${formatMoney(totalOutstanding)} total balance · Review in Fine Management`,
+            detail: `${formatMoney(totalOutstanding)} total balance · Review in Fines`,
             target: 'fines',
           });
         }
@@ -409,57 +584,64 @@ export default function App() {
     );
   }
 
-  const visibleNavItems = SIDEBAR_ITEMS.filter((item) => item.roles.includes(user.role));
-  const currentItem = visibleNavItems.find((i) => i.id === activeTab) ?? visibleNavItems[0];
+  const allowedNavItems = SIDEBAR_ITEMS.filter((item) => item.roles.includes(user.role));
+  const sidebarItems = allowedNavItems.filter((item) => !item.hiddenInSidebar);
+  const currentItem = allowedNavItems.find((i) => i.id === activeTab) ?? allowedNavItems[0];
+  const topDashboardItem = sidebarItems.find((i) => i.id === 'dashboard');
+
   const headerPageTitle =
-    currentItem.id === 'dashboard' && user.role === 'Admin'
-      ? 'Administrator Control Dashboard'
-      : currentItem.id === 'dashboard' && user.role === 'Librarian'
-        ? 'Librarian Operations Dashboard'
-        : currentItem.id === 'dashboard' && user.role === 'Teacher'
-          ? 'Faculty Library Dashboard'
-          : currentItem.id === 'dashboard' && user.role === 'Student'
-            ? 'Student Library Dashboard'
-            : currentItem.pageTitle;
+    currentItem.id === 'dashboard' ? 'UCP–PGC Library Services Portal' : currentItem.pageTitle;
 
   const headerSubtitle =
-    currentItem.id === 'dashboard' && user.role === 'Admin'
-      ? 'System administration, role governance, lending policies, audit logs, and campus metrics'
+    currentItem.id === 'dashboard'
+      ? `${getRoleDisplayTitle(user.role)} Workspace · [${user.institution}] ${user.memberCategory} · Bahawalpur Campus`
       : currentItem.subtitle;
+
+  const renderNavButton = (item: SidebarItem, onSelectClose?: () => void) => {
+    const Icon = item.icon;
+    const active = item.id === currentItem.id;
+    return (
+      <button
+        key={item.id}
+        onClick={() => {
+          navigateToTab(item.id);
+          if (onSelectClose) onSelectClose();
+        }}
+        className={`w-full flex items-center gap-3 px-3 py-2 rounded-sm text-xs font-medium transition-colors text-left ${
+          active ? 'bg-[#183B65] text-white' : 'text-slate-300 hover:text-white hover:bg-white/8'
+        }`}
+      >
+        <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-slate-400'}`} />
+        <span className="truncate">{item.label}</span>
+      </button>
+    );
+  };
 
   const renderSidebarContent = (onSelectClose?: () => void) => (
     <div className="flex flex-col h-full bg-[#0A1931] text-white">
       <div className="px-5 py-4 border-b border-white/10 space-y-1.5">
-        <p className="text-[11px] font-bold tracking-[0.14em] uppercase text-white leading-tight">
-          University of Central Punjab
+        <p className="text-xs font-bold tracking-[0.06em] uppercase text-white leading-tight">
+          UCP–PGC Library Services Portal
         </p>
-        <p className="text-[11px] font-medium tracking-wider uppercase text-slate-300">
-          Bahawalpur Campus
+        <p className="text-[10px] font-medium tracking-wider uppercase text-slate-300">
+          UCP Bahawalpur · Punjab Group of Colleges
         </p>
         <div className="h-0.5 w-8 bg-[#C8102E]" />
-        <p className="text-[11px] text-slate-400 pt-0.5">Library Management System</p>
       </div>
 
-      <nav className="flex-1 overflow-y-auto py-3 px-2.5 space-y-0.5" aria-label="Primary Sidebar Navigation">
-        {visibleNavItems.map((item) => {
-          const Icon = item.icon;
-          const active = item.id === currentItem.id;
+      <nav className="flex-1 overflow-y-auto py-3 px-2.5 space-y-4" aria-label="Primary Sidebar Navigation">
+        {topDashboardItem && <div className="space-y-0.5">{renderNavButton(topDashboardItem, onSelectClose)}</div>}
+
+        {SIDEBAR_GROUPS.map((groupName) => {
+          const items = sidebarItems.filter((i) => i.group === groupName);
+          if (items.length === 0) return null;
           return (
-            <button
-              key={item.id}
-              onClick={() => {
-                navigateToTab(item.id);
-                if (onSelectClose) onSelectClose();
-              }}
-              className={`w-full flex items-center gap-3 px-3 py-2 rounded-sm text-xs font-medium transition-colors text-left ${
-                active
-                  ? 'bg-[#183B65] text-white'
-                  : 'text-slate-300 hover:text-white hover:bg-white/8'
-              }`}
-            >
-              <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-slate-400'}`} />
-              <span className="truncate">{item.label}</span>
-            </button>
+            <div key={groupName} className="space-y-1">
+              <p className="px-3 text-[10px] font-semibold tracking-[0.12em] uppercase text-slate-400">
+                {groupName}
+              </p>
+              <div className="space-y-0.5">{items.map((item) => renderNavButton(item, onSelectClose))}</div>
+            </div>
           );
         })}
       </nav>
@@ -510,11 +692,11 @@ export default function App() {
             </button>
             <div className="flex items-center gap-2 text-xs min-w-0">
               <span className="font-semibold text-[#0A1931] whitespace-nowrap hidden sm:inline">
-                UCP Bahawalpur Campus
+                UCP–PGC Library Services Portal
               </span>
               <span className="text-[#CBD5E1] hidden sm:inline" aria-hidden="true">·</span>
               <span className="text-[#737D8A] whitespace-nowrap hidden md:inline">
-                Library Management System
+                Bahawalpur Campus
               </span>
               <span className="text-[#CBD5E1] hidden md:inline" aria-hidden="true">/</span>
               <span className="font-semibold text-[#183B65] truncate">{currentItem.label}</span>
@@ -574,7 +756,7 @@ export default function App() {
             <div className="text-right border-l border-[#E2E8F0] pl-4">
               <p className="text-xs font-semibold text-[#0A1931] whitespace-nowrap">{user.fullName}</p>
               <p className="text-[11px] text-[#737D8A] font-mono whitespace-nowrap">
-                {user.memberCategory} · {user.registrationNumber}
+                [{user.institution}] {user.memberCategory} · {user.registrationNumber}
               </p>
             </div>
           </div>
@@ -622,17 +804,42 @@ export default function App() {
           {currentItem.id === 'dashboard' && user.role !== 'Admin' && (
             <DashboardView user={user} onNavigate={(t) => navigateToTab(t as NavId)} />
           )}
-          {currentItem.id === 'catalogue' && <BooksView user={user} />}
-          {currentItem.id === 'inventory' && <BookInventoryView user={user} />}
-          {currentItem.id === 'members' && <MembersView user={user} />}
-          {currentItem.id === 'issue-books' && <IssueBooksView user={user} />}
-          {currentItem.id === 'return-books' && <ReturnBooksView user={user} />}
+
+          {/* UNIVERSITY LIBRARY */}
+          {currentItem.id === 'ucp-undergrad' && <BooksView user={user} collectionMode="ucp-undergrad" />}
+          {currentItem.id === 'ucp-adp' && <BooksView user={user} collectionMode="ucp-adp" />}
+          {currentItem.id === 'ucp-programme' && <BooksView user={user} collectionMode="ucp-programme" />}
+          {currentItem.id === 'ucp-general-research' && (
+            <BooksView user={user} collectionMode="ucp-general-research" />
+          )}
+          {currentItem.id === 'ucp-faculty' && <BooksView user={user} collectionMode="ucp-faculty" />}
+
+          {/* COLLEGE LIBRARY */}
+          {currentItem.id === 'pgc-first-year' && <BooksView user={user} collectionMode="pgc-first-year" />}
+          {currentItem.id === 'pgc-second-year' && <BooksView user={user} collectionMode="pgc-second-year" />}
+          {currentItem.id === 'pgc-inventory' && <BooksView user={user} collectionMode="pgc-inventory" />}
+
+          {/* LIBRARY OPERATIONS */}
+          {currentItem.id === 'members' && <MembersView user={user} viewMode="directory" />}
+          {currentItem.id === 'issue-return' && <CirculationDeskView user={user} initialMode="issue" />}
           {currentItem.id === 'reservations' && <ReservationsView user={user} />}
           {currentItem.id === 'fines' && <FinesView user={user} />}
+          {currentItem.id === 'reports' && <ReportsView />}
           {currentItem.id === 'ai-assistant' && <AiAssistantView user={user} />}
+
+          {/* ADMINISTRATION */}
+          {currentItem.id === 'user-management' && <MembersView user={user} viewMode="user-management" />}
+          {currentItem.id === 'academic-programmes' && <AcademicProgrammesView user={user} />}
+          {currentItem.id === 'institution-management' && <InstitutionManagementView user={user} />}
+          {currentItem.id === 'library-settings' && <SettingsView user={user} />}
+
+          {/* Backward-compatible route views */}
+          {currentItem.id === 'catalogue' && <BooksView user={user} collectionMode="all" />}
+          {currentItem.id === 'inventory' && <BookInventoryView user={user} />}
+          {currentItem.id === 'issue-books' && <CirculationDeskView user={user} initialMode="issue" />}
+          {currentItem.id === 'return-books' && <CirculationDeskView user={user} initialMode="return" />}
           {currentItem.id === 'smart-search' && <SmartSearchView />}
           {currentItem.id === 'recommendations' && <RecommendationsView user={user} />}
-          {currentItem.id === 'reports' && <ReportsView />}
           {currentItem.id === 'settings' && <SettingsView user={user} />}
         </main>
       </div>

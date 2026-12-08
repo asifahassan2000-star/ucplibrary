@@ -380,7 +380,7 @@ export const FinesView: React.FC<{ user: UserRecord }> = ({ user }) => {
             <div className="flex items-start justify-between border-b border-[#E2E8F0] pb-4">
               <div>
                 <p className="text-[11px] uppercase tracking-wider font-semibold text-[#C8102E]">
-                  University of Central Punjab · Bahawalpur Campus
+                  UCP–PGC Library Services Portal · Bahawalpur Campus
                 </p>
                 <h3 className="text-base font-bold text-[#0A1931] mt-0.5">Official Fine Payment Receipt</h3>
                 <p className="text-[11px] text-[#737D8A]">Currency: Pakistani Rupee (PKR)</p>

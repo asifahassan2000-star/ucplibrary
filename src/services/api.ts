@@ -4,9 +4,12 @@ import type {
   AdminOverviewPayload,
   BookWithAvailability,
   DashboardPayload,
+  DepartmentRecord,
   EnrichedFine,
   EnrichedLoan,
   EnrichedReservation,
+  InstitutionCode,
+  InstitutionDirectoryPayload,
   LendingPolicy,
   LibrarySettings,
   PaymentMethod,
@@ -78,6 +81,12 @@ export const api = {
       redirectPath: string;
     }>('/api/auth/me'),
   adminOverview: () => apiFetch<AdminOverviewPayload>('/api/admin/overview'),
+  institutions: () => apiFetch<InstitutionDirectoryPayload>('/api/institutions'),
+  addDepartment: (payload: { name: string; institutionCode: InstitutionCode }) =>
+    apiFetch<{ department: DepartmentRecord }>('/api/institutions/departments', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
   dashboard: () => apiFetch<DashboardPayload>('/api/dashboard'),
 
   books: (includeArchived = false) =>
@@ -96,6 +105,8 @@ export const api = {
     apiFetch<{ member: UserRecord }>('/api/members', { method: 'POST', body: JSON.stringify(payload) }),
   updateMemberStatus: (id: number, status: string) =>
     apiFetch<{ member: UserRecord }>(`/api/members/${id}/status`, { method: 'PATCH', body: JSON.stringify({ status }) }),
+  updateMemberAcademic: (id: number, payload: Record<string, unknown>) =>
+    apiFetch<{ member: UserRecord }>(`/api/members/${id}/academic`, { method: 'PATCH', body: JSON.stringify(payload) }),
 
   loans: () => apiFetch<{ loans: EnrichedLoan[] }>('/api/loans'),
   issueLoan: (memberId: number, copyId: number, customDueDate?: string) =>

@@ -1,15 +1,16 @@
 {
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "currency": "PKR",
   "seq": {
     "user": 8,
-    "book": 12,
-    "copy": 22,
+    "book": 22,
+    "copy": 51,
     "loan": 10,
     "reservation": 2,
     "fine": 3,
     "payment": 2,
-    "audit": 5
+    "audit": 6,
+    "department": 22
   },
   "users": [
     {
@@ -20,7 +21,7 @@
       "fullName": "Dr. Tariq Mahmood",
       "email": "tariq.mahmood@ucp.edu.pk",
       "role": "Admin",
-      "memberCategory": "System Administrator",
+      "memberCategory": "UCP Administrative Staff",
       "status": "Active",
       "department": "Library Administration",
       "cardNumber": "BWP-LIB-0001",
@@ -30,7 +31,8 @@
       "passwordHash": "892bbc86200e47ef3fb0145d87556bd4:d1fda7480c9c47d2e4274e9cab8b7fe2a12fbb84ce57f0b22ece4edd33594c0a336cc798cb4b90d68b573778c79a84b39c6c6a3022ef8c838f1fa3a25ce2ecb3",
       "institution": "UCP",
       "designation": "Chief Librarian & System Administrator",
-      "employeeId": "BWP-EMP-2019-001"
+      "employeeId": "BWP-EMP-2019-001",
+      "campus": "Bahawalpur Campus"
     },
     {
       "id": 2,
@@ -40,7 +42,7 @@
       "fullName": "Sanaullah Qureshi",
       "email": "sanaullah.qureshi@ucp.edu.pk",
       "role": "Librarian",
-      "memberCategory": "Librarian",
+      "memberCategory": "UCP Administrative Staff",
       "status": "Active",
       "department": "Central Library Operations",
       "cardNumber": "BWP-LIB-0002",
@@ -50,7 +52,8 @@
       "passwordHash": "892bbc86200e47ef3fb0145d87556bd4:d1fda7480c9c47d2e4274e9cab8b7fe2a12fbb84ce57f0b22ece4edd33594c0a336cc798cb4b90d68b573778c79a84b39c6c6a3022ef8c838f1fa3a25ce2ecb3",
       "institution": "UCP",
       "designation": "Senior Librarian",
-      "employeeId": "BWP-EMP-2021-014"
+      "employeeId": "BWP-EMP-2021-014",
+      "campus": "Bahawalpur Campus"
     },
     {
       "id": 3,
@@ -59,8 +62,8 @@
       "username": "faculty",
       "fullName": "Prof. Kamran Siddiqui",
       "email": "kamran.siddiqui@ucp.edu.pk",
-      "role": "Teacher",
-      "memberCategory": "UCP Faculty Member",
+      "role": "Faculty",
+      "memberCategory": "UCP Faculty Members",
       "status": "Active",
       "department": "Computer Science",
       "cardNumber": "BWP-FAC-0104",
@@ -70,7 +73,8 @@
       "passwordHash": "892bbc86200e47ef3fb0145d87556bd4:d1fda7480c9c47d2e4274e9cab8b7fe2a12fbb84ce57f0b22ece4edd33594c0a336cc798cb4b90d68b573778c79a84b39c6c6a3022ef8c838f1fa3a25ce2ecb3",
       "institution": "UCP",
       "designation": "Professor",
-      "employeeId": "BWP-FAC-2020-104"
+      "employeeId": "BWP-FAC-2020-104",
+      "campus": "Bahawalpur Campus"
     },
     {
       "id": 4,
@@ -80,7 +84,7 @@
       "fullName": "Ayesha Khalid",
       "email": "ayesha.khalid@ucp.edu.pk",
       "role": "Student",
-      "memberCategory": "UCP Student",
+      "memberCategory": "UCP Students",
       "status": "Active",
       "department": "Computer Science",
       "cardNumber": "BWP-STU-0402",
@@ -92,7 +96,9 @@
       "degreeType": "Undergraduate",
       "programme": "BS Computer Science",
       "semester": "Semester 6",
-      "academicYear": "3rd Year"
+      "academicYear": "3rd Year",
+      "campus": "Bahawalpur Campus",
+      "programmeId": "bs-computer-science"
     },
     {
       "id": 5,
@@ -102,9 +108,9 @@
       "fullName": "Hamza Raza",
       "email": "hamza.raza@ucp.edu.pk",
       "role": "Student",
-      "memberCategory": "UCP Student",
+      "memberCategory": "UCP Students",
       "status": "Active",
-      "department": "Electrical Engineering",
+      "department": "Physics",
       "cardNumber": "BWP-STU-0418",
       "cardExpiresOn": "2028-06-30",
       "phone": "+92 333 6124418",
@@ -112,9 +118,11 @@
       "passwordHash": "892bbc86200e47ef3fb0145d87556bd4:d1fda7480c9c47d2e4274e9cab8b7fe2a12fbb84ce57f0b22ece4edd33594c0a336cc798cb4b90d68b573778c79a84b39c6c6a3022ef8c838f1fa3a25ce2ecb3",
       "institution": "UCP",
       "degreeType": "Undergraduate",
-      "programme": "BS Electrical Engineering",
+      "programme": "BS Physics",
       "semester": "Semester 4",
-      "academicYear": "2nd Year"
+      "academicYear": "2nd Year",
+      "campus": "Bahawalpur Campus",
+      "programmeId": "bs-physics"
     },
     {
       "id": 6,
@@ -124,7 +132,7 @@
       "fullName": "Bilal Ahmed Khan",
       "email": "bilal.khan@pgc.edu.pk",
       "role": "Student",
-      "memberCategory": "Authorized College Student",
+      "memberCategory": "PGC First Year Students",
       "status": "Active",
       "department": "Pre-Engineering",
       "cardNumber": "BWP-COL-0712",
@@ -135,7 +143,8 @@
       "institution": "PGC",
       "collegeClass": "First Year",
       "academicYear": "2025-2026",
-      "subjectGroup": "F.Sc (Pre-Engineering)"
+      "subjectGroup": "F.Sc (Pre-Engineering)",
+      "campus": "Punjab College Bahawalpur Campus"
     },
     {
       "id": 7,
@@ -144,8 +153,8 @@
       "username": "college.faculty",
       "fullName": "Ms. Nadia Farooq",
       "email": "nadia.farooq@pgc.edu.pk",
-      "role": "Teacher",
-      "memberCategory": "Authorized College Faculty",
+      "role": "Faculty",
+      "memberCategory": "PGC Faculty Members",
       "status": "Active",
       "department": "Mathematics",
       "cardNumber": "BWP-CFAC-0209",
@@ -155,7 +164,8 @@
       "passwordHash": "892bbc86200e47ef3fb0145d87556bd4:d1fda7480c9c47d2e4274e9cab8b7fe2a12fbb84ce57f0b22ece4edd33594c0a336cc798cb4b90d68b573778c79a84b39c6c6a3022ef8c838f1fa3a25ce2ecb3",
       "institution": "PGC",
       "designation": "Lecturer",
-      "employeeId": "PGC-FAC-2022-209"
+      "employeeId": "PGC-FAC-2022-209",
+      "campus": "Punjab College Bahawalpur Campus"
     },
     {
       "id": 8,
@@ -165,7 +175,7 @@
       "fullName": "Zainab Nawaz",
       "email": "zainab.nawaz@ucp.edu.pk",
       "role": "Student",
-      "memberCategory": "UCP Student",
+      "memberCategory": "UCP Students",
       "status": "Suspended",
       "department": "Business Administration",
       "cardNumber": "BWP-STU-0495",
@@ -175,9 +185,11 @@
       "passwordHash": "892bbc86200e47ef3fb0145d87556bd4:d1fda7480c9c47d2e4274e9cab8b7fe2a12fbb84ce57f0b22ece4edd33594c0a336cc798cb4b90d68b573778c79a84b39c6c6a3022ef8c838f1fa3a25ce2ecb3",
       "institution": "UCP",
       "degreeType": "Undergraduate",
-      "programme": "BBA (Hons)",
+      "programme": "BBA",
       "semester": "Semester 5",
-      "academicYear": "3rd Year"
+      "academicYear": "3rd Year",
+      "campus": "Bahawalpur Campus",
+      "programmeId": "bba"
     }
   ],
   "books": [
@@ -197,7 +209,13 @@
       "currency": "PKR",
       "summary": "Comprehensive textbook covering data structures, graph algorithms, dynamic programming, NP-completeness, and parallel algorithms.",
       "archived": false,
-      "createdAt": "2026-02-11T16:51:30.466Z"
+      "createdAt": "2026-02-11T16:51:30.466Z",
+      "subject": "Computer Science",
+      "degreeType": "Undergraduate",
+      "collegeClass": null,
+      "isGeneral": false,
+      "isFacultyReference": false,
+      "isResearchReference": false
     },
     {
       "id": 2,
@@ -215,7 +233,13 @@
       "currency": "PKR",
       "summary": "Architectural principles behind reliable, scalable, and maintainable distributed storage and stream processing systems.",
       "archived": false,
-      "createdAt": "2026-02-21T16:51:30.466Z"
+      "createdAt": "2026-02-21T16:51:30.466Z",
+      "subject": "Computer Science",
+      "degreeType": "Undergraduate",
+      "collegeClass": null,
+      "isGeneral": false,
+      "isFacultyReference": true,
+      "isResearchReference": true
     },
     {
       "id": 3,
@@ -233,7 +257,13 @@
       "currency": "PKR",
       "summary": "Foundational text on process scheduling, virtual memory, concurrency synchronization, file systems, and kernel security.",
       "archived": false,
-      "createdAt": "2026-03-03T16:51:30.466Z"
+      "createdAt": "2026-03-03T16:51:30.466Z",
+      "subject": "Computer Science",
+      "degreeType": "Undergraduate",
+      "collegeClass": null,
+      "isGeneral": false,
+      "isFacultyReference": false,
+      "isResearchReference": false
     },
     {
       "id": 4,
@@ -251,7 +281,13 @@
       "currency": "PKR",
       "summary": "Classic reference on lexical analysis, parsing, syntax-directed translation, intermediate code generation, and optimization.",
       "archived": false,
-      "createdAt": "2026-03-13T16:51:30.466Z"
+      "createdAt": "2026-03-13T16:51:30.466Z",
+      "subject": "Computer Science",
+      "degreeType": "Undergraduate",
+      "collegeClass": null,
+      "isGeneral": false,
+      "isFacultyReference": true,
+      "isResearchReference": true
     },
     {
       "id": 5,
@@ -269,7 +305,13 @@
       "currency": "PKR",
       "summary": "Rigorous treatment of vector spaces, eigenvalues, singular value decomposition, and applications in data science.",
       "archived": false,
-      "createdAt": "2026-04-02T16:51:30.466Z"
+      "createdAt": "2026-04-02T16:51:30.466Z",
+      "subject": "Mathematics",
+      "degreeType": "Undergraduate",
+      "collegeClass": null,
+      "isGeneral": true,
+      "isFacultyReference": false,
+      "isResearchReference": false
     },
     {
       "id": 6,
@@ -287,7 +329,13 @@
       "currency": "PKR",
       "summary": "Definitive practical guide to analog and digital circuit design, precision instrumentation, and embedded microcontrollers.",
       "archived": false,
-      "createdAt": "2026-04-12T16:51:30.466Z"
+      "createdAt": "2026-04-12T16:51:30.466Z",
+      "subject": "Electrical Engineering",
+      "degreeType": "Undergraduate",
+      "collegeClass": null,
+      "isGeneral": false,
+      "isFacultyReference": true,
+      "isResearchReference": false
     },
     {
       "id": 7,
@@ -305,7 +353,13 @@
       "currency": "PKR",
       "summary": "Continuous and discrete-time signals, Fourier series, Laplace and Z-transforms, and digital filter synthesis.",
       "archived": false,
-      "createdAt": "2026-04-22T16:51:30.466Z"
+      "createdAt": "2026-04-22T16:51:30.466Z",
+      "subject": "Electrical Engineering",
+      "degreeType": "Undergraduate",
+      "collegeClass": null,
+      "isGeneral": false,
+      "isFacultyReference": true,
+      "isResearchReference": false
     },
     {
       "id": 8,
@@ -323,7 +377,13 @@
       "currency": "PKR",
       "summary": "Authoritative text on capital budgeting, valuation, risk management, corporate governance, and capital structure.",
       "archived": false,
-      "createdAt": "2026-05-02T16:51:30.466Z"
+      "createdAt": "2026-05-02T16:51:30.466Z",
+      "subject": "Business & Management",
+      "degreeType": "Undergraduate",
+      "collegeClass": null,
+      "isGeneral": true,
+      "isFacultyReference": false,
+      "isResearchReference": false
     },
     {
       "id": 9,
@@ -341,7 +401,13 @@
       "currency": "PKR",
       "summary": "Modern monetary policy, fiscal multipliers, sovereign debt sustainability, and open-economy exchange rate dynamics.",
       "archived": false,
-      "createdAt": "2026-05-12T16:51:30.466Z"
+      "createdAt": "2026-05-12T16:51:30.466Z",
+      "subject": "Economics",
+      "degreeType": "Undergraduate",
+      "collegeClass": null,
+      "isGeneral": true,
+      "isFacultyReference": false,
+      "isResearchReference": false
     },
     {
       "id": 10,
@@ -359,7 +425,13 @@
       "currency": "PKR",
       "summary": "Standard graduate text covering quantum circuits, Shor and Grover algorithms, quantum error correction, and entanglement.",
       "archived": false,
-      "createdAt": "2026-05-22T16:51:30.466Z"
+      "createdAt": "2026-05-22T16:51:30.466Z",
+      "subject": "Physics",
+      "degreeType": "Undergraduate",
+      "collegeClass": null,
+      "isGeneral": false,
+      "isFacultyReference": true,
+      "isResearchReference": true
     },
     {
       "id": 11,
@@ -377,7 +449,13 @@
       "currency": "PKR",
       "summary": "Foundational analysis of separation of powers, judicial review, statutory interpretation, and constitutional accountability.",
       "archived": false,
-      "createdAt": "2026-06-01T16:51:30.466Z"
+      "createdAt": "2026-06-01T16:51:30.466Z",
+      "subject": "Law & Jurisprudence",
+      "degreeType": "Undergraduate",
+      "collegeClass": null,
+      "isGeneral": true,
+      "isFacultyReference": false,
+      "isResearchReference": false
     },
     {
       "id": 12,
@@ -395,7 +473,253 @@
       "currency": "PKR",
       "summary": "Authoritative cellular and molecular genetics textbook covering CRISPR mechanisms, intracellular signaling, and genomics.",
       "archived": false,
-      "createdAt": "2026-06-11T16:51:30.466Z"
+      "createdAt": "2026-06-11T16:51:30.466Z",
+      "subject": "Biological Sciences",
+      "degreeType": "Undergraduate",
+      "collegeClass": null,
+      "isGeneral": true,
+      "isFacultyReference": false,
+      "isResearchReference": true
+    },
+    {
+      "id": 13,
+      "isbn13": "9789695001011",
+      "title": "Physics Part I (Intermediate First Year)",
+      "authors": "Prof. M. Ali, Prof. S. Tariq",
+      "publisher": "Punjab Curriculum & Textbook Board",
+      "publicationYear": 2025,
+      "edition": "Revised Edition",
+      "subject": "Physics",
+      "category": "Physics",
+      "callNumber": "QC23 .P491 2025",
+      "shelfLocation": "PGC Wing · Rack FY-PH-01",
+      "language": "English",
+      "collegeClass": "First Year",
+      "degreeType": null,
+      "isGeneral": false,
+      "isFacultyReference": false,
+      "isResearchReference": false,
+      "replacementCostPaisa": 95000,
+      "currency": "PKR",
+      "summary": "Official First Year Intermediate Physics textbook covering measurements, vectors, motion, work and energy, circular motion, waves, and thermodynamics.",
+      "archived": false,
+      "createdAt": "2026-11-24T17:28:46.986Z"
+    },
+    {
+      "id": 14,
+      "isbn13": "9789695001028",
+      "title": "Chemistry Part I (Intermediate First Year)",
+      "authors": "Dr. Akbar Hussain, Prof. Tahir Mehmood",
+      "publisher": "Punjab Curriculum & Textbook Board",
+      "publicationYear": 2025,
+      "edition": "Revised Edition",
+      "subject": "Chemistry",
+      "category": "Chemistry",
+      "callNumber": "QD33 .C441 2025",
+      "shelfLocation": "PGC Wing · Rack FY-CH-02",
+      "language": "English",
+      "collegeClass": "First Year",
+      "degreeType": null,
+      "isGeneral": false,
+      "isFacultyReference": false,
+      "isResearchReference": false,
+      "replacementCostPaisa": 88000,
+      "currency": "PKR",
+      "summary": "Intermediate First Year Chemistry covering stoichiometry, atomic structure, chemical bonding, thermochemistry, and electrochemistry.",
+      "archived": false,
+      "createdAt": "2026-11-24T17:28:46.986Z"
+    },
+    {
+      "id": 15,
+      "isbn13": "9789695001035",
+      "title": "Mathematics Part I (Algebra & Trigonometry)",
+      "authors": "Prof. M. R. Bhatti",
+      "publisher": "Ilmi Kitab Khana",
+      "publicationYear": 2025,
+      "edition": "2025 Edition",
+      "subject": "Mathematics",
+      "category": "Mathematics",
+      "callNumber": "QA154 .M381 2025",
+      "shelfLocation": "PGC Wing · Rack FY-MT-01",
+      "language": "English",
+      "collegeClass": "First Year",
+      "degreeType": null,
+      "isGeneral": false,
+      "isFacultyReference": false,
+      "isResearchReference": false,
+      "replacementCostPaisa": 110000,
+      "currency": "PKR",
+      "summary": "Core First Year F.Sc/ICS Mathematics covering sets, matrices, quadratic equations, sequences, permutations, and trigonometry.",
+      "archived": false,
+      "createdAt": "2026-11-24T17:28:46.986Z"
+    },
+    {
+      "id": 16,
+      "isbn13": "9789695002018",
+      "title": "English Book II: Modern Prose & Heroes (Second Year)",
+      "authors": "Punjab Textbook Board Editorial Board",
+      "publisher": "Punjab Curriculum & Textbook Board",
+      "publicationYear": 2025,
+      "edition": "Revised Edition",
+      "subject": "English",
+      "category": "English",
+      "callNumber": "PE1121 .E542 2025",
+      "shelfLocation": "PGC Wing · Rack SY-EN-01",
+      "language": "English",
+      "collegeClass": "Second Year",
+      "degreeType": null,
+      "isGeneral": false,
+      "isFacultyReference": false,
+      "isResearchReference": false,
+      "replacementCostPaisa": 75000,
+      "currency": "PKR",
+      "summary": "Intermediate Second Year English anthology featuring modern prose essays, biographical sketches, grammar, and composition exercises.",
+      "archived": false,
+      "createdAt": "2026-11-24T17:28:46.986Z"
+    },
+    {
+      "id": 17,
+      "isbn13": "9789695002025",
+      "title": "Physics Part II (Electromagnetism & Modern Physics)",
+      "authors": "Prof. Zafar Iqbal, Dr. Khalid Javed",
+      "publisher": "Punjab Curriculum & Textbook Board",
+      "publicationYear": 2025,
+      "edition": "Revised Edition",
+      "subject": "Physics",
+      "category": "Physics",
+      "callNumber": "QC23 .P492 2025",
+      "shelfLocation": "PGC Wing · Rack SY-PH-02",
+      "language": "English",
+      "collegeClass": "Second Year",
+      "degreeType": null,
+      "isGeneral": false,
+      "isFacultyReference": false,
+      "isResearchReference": false,
+      "replacementCostPaisa": 98000,
+      "currency": "PKR",
+      "summary": "Second Year Intermediate Physics covering electrostatics, current electricity, electromagnetism, electronics, atomic spectra, and nuclear physics.",
+      "archived": false,
+      "createdAt": "2026-11-24T17:28:46.986Z"
+    },
+    {
+      "id": 18,
+      "isbn13": "9789695002032",
+      "title": "Computer Science Part II (Database & C Programming)",
+      "authors": "Prof. Tariq Mahmood, Prof. Adnan Shah",
+      "publisher": "Caravan Book House",
+      "publicationYear": 2025,
+      "edition": "Updated Edition",
+      "subject": "Computer Science",
+      "category": "Computer Science",
+      "callNumber": "QA76.73 .C662 2025",
+      "shelfLocation": "PGC Wing · Rack SY-CS-01",
+      "language": "English",
+      "collegeClass": "Second Year",
+      "degreeType": null,
+      "isGeneral": false,
+      "isFacultyReference": false,
+      "isResearchReference": false,
+      "replacementCostPaisa": 92000,
+      "currency": "PKR",
+      "summary": "ICS Second Year textbook covering relational database normalization, MS Access concepts, and structured programming in C.",
+      "archived": false,
+      "createdAt": "2026-11-24T17:28:46.986Z"
+    },
+    {
+      "id": 19,
+      "isbn13": "9780134610993",
+      "title": "Artificial Intelligence: A Modern Approach",
+      "authors": "Stuart Russell, Peter Norvig",
+      "publisher": "Pearson",
+      "publicationYear": 2021,
+      "edition": "4th Edition",
+      "subject": "Artificial Intelligence",
+      "category": "Computer Science",
+      "callNumber": "Q335 .R86 2021",
+      "shelfLocation": "Wing A · Rack AI-01",
+      "language": "English",
+      "collegeClass": null,
+      "degreeType": "Associate Degree",
+      "isGeneral": false,
+      "isFacultyReference": false,
+      "isResearchReference": true,
+      "replacementCostPaisa": 560000,
+      "currency": "PKR",
+      "summary": "Authoritative textbook on search algorithms, knowledge representation, probabilistic reasoning, machine learning, and intelligent agents.",
+      "archived": false,
+      "createdAt": "2026-11-24T17:28:46.986Z"
+    },
+    {
+      "id": 20,
+      "isbn13": "9781319190217",
+      "title": "Psychology: Exploring Behavior & Cognition",
+      "authors": "David G. Myers, C. Nathan DeWall",
+      "publisher": "Worth Publishers",
+      "publicationYear": 2021,
+      "edition": "13th Edition",
+      "subject": "Psychology",
+      "category": "Psychology",
+      "callNumber": "BF121 .M94 2021",
+      "shelfLocation": "Wing C · Rack PS-01",
+      "language": "English",
+      "collegeClass": null,
+      "degreeType": "Undergraduate",
+      "isGeneral": true,
+      "isFacultyReference": false,
+      "isResearchReference": false,
+      "replacementCostPaisa": 340000,
+      "currency": "PKR",
+      "summary": "Comprehensive introduction to biological psychology, perception, learning, memory, personality, and clinical psychological research.",
+      "archived": false,
+      "createdAt": "2026-11-24T17:28:46.986Z"
+    },
+    {
+      "id": 21,
+      "isbn13": "9780134743356",
+      "title": "Computer Security: Principles and Practice",
+      "authors": "William Stallings, Lawrie Brown",
+      "publisher": "Pearson",
+      "publicationYear": 2023,
+      "edition": "5th Edition",
+      "subject": "Cyber Security",
+      "category": "Computer Science",
+      "callNumber": "QA76.9.A25 S73 2023",
+      "shelfLocation": "Wing A · Rack CS-11",
+      "language": "English",
+      "collegeClass": null,
+      "degreeType": "Associate Degree",
+      "isGeneral": false,
+      "isFacultyReference": true,
+      "isResearchReference": true,
+      "replacementCostPaisa": 470000,
+      "currency": "PKR",
+      "summary": "Modern enterprise security architecture covering cryptography, network defense, access control models, and secure software engineering.",
+      "archived": false,
+      "createdAt": "2026-11-24T17:28:46.987Z"
+    },
+    {
+      "id": 22,
+      "isbn13": "9781119549222",
+      "title": "Business Analytics & Decision Modeling",
+      "authors": "Jeffrey D. Camm, James J. Cochran",
+      "publisher": "Cengage Learning",
+      "publicationYear": 2022,
+      "edition": "4th Edition",
+      "subject": "Business Analytics",
+      "category": "Business & Management",
+      "callNumber": "HD30.215 .C36 2022",
+      "shelfLocation": "Wing C · Rack MG-05",
+      "language": "English",
+      "collegeClass": null,
+      "degreeType": "Undergraduate",
+      "isGeneral": false,
+      "isFacultyReference": true,
+      "isResearchReference": false,
+      "replacementCostPaisa": 420000,
+      "currency": "PKR",
+      "summary": "Descriptive, predictive, and prescriptive business analytics using regression, optimization, forecasting, and visualization.",
+      "archived": false,
+      "createdAt": "2026-11-24T17:28:46.987Z"
     }
   ],
   "copies": [
@@ -618,6 +942,296 @@
       "condition": "Good",
       "status": "Available",
       "acquiredOn": "2024-06-12"
+    },
+    {
+      "id": 23,
+      "bookId": 13,
+      "barcode": "PGC-BWP-1023",
+      "branch": "PGC College Library – First Year Wing",
+      "shelfLocation": "PGC Wing · Rack FY-PH-01",
+      "condition": "New",
+      "status": "Available",
+      "acquiredOn": "2026-12-08"
+    },
+    {
+      "id": 24,
+      "bookId": 13,
+      "barcode": "PGC-BWP-1024",
+      "branch": "PGC College Library – First Year Wing",
+      "shelfLocation": "PGC Wing · Rack FY-PH-01",
+      "condition": "New",
+      "status": "Available",
+      "acquiredOn": "2026-12-08"
+    },
+    {
+      "id": 25,
+      "bookId": 13,
+      "barcode": "PGC-BWP-1025",
+      "branch": "PGC College Library – First Year Wing",
+      "shelfLocation": "PGC Wing · Rack FY-PH-01",
+      "condition": "New",
+      "status": "Available",
+      "acquiredOn": "2026-12-08"
+    },
+    {
+      "id": 26,
+      "bookId": 13,
+      "barcode": "PGC-BWP-1026",
+      "branch": "PGC College Library – First Year Wing",
+      "shelfLocation": "PGC Wing · Rack FY-PH-01",
+      "condition": "New",
+      "status": "Available",
+      "acquiredOn": "2026-12-08"
+    },
+    {
+      "id": 27,
+      "bookId": 14,
+      "barcode": "PGC-BWP-1027",
+      "branch": "PGC College Library – First Year Wing",
+      "shelfLocation": "PGC Wing · Rack FY-CH-02",
+      "condition": "New",
+      "status": "Available",
+      "acquiredOn": "2026-12-08"
+    },
+    {
+      "id": 28,
+      "bookId": 14,
+      "barcode": "PGC-BWP-1028",
+      "branch": "PGC College Library – First Year Wing",
+      "shelfLocation": "PGC Wing · Rack FY-CH-02",
+      "condition": "New",
+      "status": "Available",
+      "acquiredOn": "2026-12-08"
+    },
+    {
+      "id": 29,
+      "bookId": 14,
+      "barcode": "PGC-BWP-1029",
+      "branch": "PGC College Library – First Year Wing",
+      "shelfLocation": "PGC Wing · Rack FY-CH-02",
+      "condition": "New",
+      "status": "Available",
+      "acquiredOn": "2026-12-08"
+    },
+    {
+      "id": 30,
+      "bookId": 15,
+      "barcode": "PGC-BWP-1030",
+      "branch": "PGC College Library – First Year Wing",
+      "shelfLocation": "PGC Wing · Rack FY-MT-01",
+      "condition": "New",
+      "status": "Available",
+      "acquiredOn": "2026-12-08"
+    },
+    {
+      "id": 31,
+      "bookId": 15,
+      "barcode": "PGC-BWP-1031",
+      "branch": "PGC College Library – First Year Wing",
+      "shelfLocation": "PGC Wing · Rack FY-MT-01",
+      "condition": "New",
+      "status": "Available",
+      "acquiredOn": "2026-12-08"
+    },
+    {
+      "id": 32,
+      "bookId": 15,
+      "barcode": "PGC-BWP-1032",
+      "branch": "PGC College Library – First Year Wing",
+      "shelfLocation": "PGC Wing · Rack FY-MT-01",
+      "condition": "New",
+      "status": "Available",
+      "acquiredOn": "2026-12-08"
+    },
+    {
+      "id": 33,
+      "bookId": 16,
+      "barcode": "PGC-BWP-1033",
+      "branch": "PGC College Library – Second Year Wing",
+      "shelfLocation": "PGC Wing · Rack SY-EN-01",
+      "condition": "New",
+      "status": "Available",
+      "acquiredOn": "2026-12-08"
+    },
+    {
+      "id": 34,
+      "bookId": 16,
+      "barcode": "PGC-BWP-1034",
+      "branch": "PGC College Library – Second Year Wing",
+      "shelfLocation": "PGC Wing · Rack SY-EN-01",
+      "condition": "New",
+      "status": "Available",
+      "acquiredOn": "2026-12-08"
+    },
+    {
+      "id": 35,
+      "bookId": 16,
+      "barcode": "PGC-BWP-1035",
+      "branch": "PGC College Library – Second Year Wing",
+      "shelfLocation": "PGC Wing · Rack SY-EN-01",
+      "condition": "New",
+      "status": "Available",
+      "acquiredOn": "2026-12-08"
+    },
+    {
+      "id": 36,
+      "bookId": 16,
+      "barcode": "PGC-BWP-1036",
+      "branch": "PGC College Library – Second Year Wing",
+      "shelfLocation": "PGC Wing · Rack SY-EN-01",
+      "condition": "New",
+      "status": "Available",
+      "acquiredOn": "2026-12-08"
+    },
+    {
+      "id": 37,
+      "bookId": 17,
+      "barcode": "PGC-BWP-1037",
+      "branch": "PGC College Library – Second Year Wing",
+      "shelfLocation": "PGC Wing · Rack SY-PH-02",
+      "condition": "New",
+      "status": "Available",
+      "acquiredOn": "2026-12-08"
+    },
+    {
+      "id": 38,
+      "bookId": 17,
+      "barcode": "PGC-BWP-1038",
+      "branch": "PGC College Library – Second Year Wing",
+      "shelfLocation": "PGC Wing · Rack SY-PH-02",
+      "condition": "New",
+      "status": "Available",
+      "acquiredOn": "2026-12-08"
+    },
+    {
+      "id": 39,
+      "bookId": 17,
+      "barcode": "PGC-BWP-1039",
+      "branch": "PGC College Library – Second Year Wing",
+      "shelfLocation": "PGC Wing · Rack SY-PH-02",
+      "condition": "New",
+      "status": "Available",
+      "acquiredOn": "2026-12-08"
+    },
+    {
+      "id": 40,
+      "bookId": 18,
+      "barcode": "PGC-BWP-1040",
+      "branch": "PGC College Library – Second Year Wing",
+      "shelfLocation": "PGC Wing · Rack SY-CS-01",
+      "condition": "New",
+      "status": "Available",
+      "acquiredOn": "2026-12-08"
+    },
+    {
+      "id": 41,
+      "bookId": 18,
+      "barcode": "PGC-BWP-1041",
+      "branch": "PGC College Library – Second Year Wing",
+      "shelfLocation": "PGC Wing · Rack SY-CS-01",
+      "condition": "New",
+      "status": "Available",
+      "acquiredOn": "2026-12-08"
+    },
+    {
+      "id": 42,
+      "bookId": 18,
+      "barcode": "PGC-BWP-1042",
+      "branch": "PGC College Library – Second Year Wing",
+      "shelfLocation": "PGC Wing · Rack SY-CS-01",
+      "condition": "New",
+      "status": "Available",
+      "acquiredOn": "2026-12-08"
+    },
+    {
+      "id": 43,
+      "bookId": 19,
+      "barcode": "UCP-BWP-1043",
+      "branch": "Computing & Engineering Wing",
+      "shelfLocation": "Wing A · Rack AI-01",
+      "condition": "New",
+      "status": "Available",
+      "acquiredOn": "2026-12-08"
+    },
+    {
+      "id": 44,
+      "bookId": 19,
+      "barcode": "UCP-BWP-1044",
+      "branch": "Computing & Engineering Wing",
+      "shelfLocation": "Wing A · Rack AI-01",
+      "condition": "New",
+      "status": "Available",
+      "acquiredOn": "2026-12-08"
+    },
+    {
+      "id": 45,
+      "bookId": 19,
+      "barcode": "UCP-BWP-1045",
+      "branch": "Computing & Engineering Wing",
+      "shelfLocation": "Wing A · Rack AI-01",
+      "condition": "New",
+      "status": "Available",
+      "acquiredOn": "2026-12-08"
+    },
+    {
+      "id": 46,
+      "bookId": 20,
+      "barcode": "UCP-BWP-1046",
+      "branch": "Central Library – Main Hall",
+      "shelfLocation": "Wing C · Rack PS-01",
+      "condition": "New",
+      "status": "Available",
+      "acquiredOn": "2026-12-08"
+    },
+    {
+      "id": 47,
+      "bookId": 20,
+      "barcode": "UCP-BWP-1047",
+      "branch": "Central Library – Main Hall",
+      "shelfLocation": "Wing C · Rack PS-01",
+      "condition": "New",
+      "status": "Available",
+      "acquiredOn": "2026-12-08"
+    },
+    {
+      "id": 48,
+      "bookId": 21,
+      "barcode": "UCP-BWP-1048",
+      "branch": "Computing & Engineering Wing",
+      "shelfLocation": "Wing A · Rack CS-11",
+      "condition": "New",
+      "status": "Available",
+      "acquiredOn": "2026-12-08"
+    },
+    {
+      "id": 49,
+      "bookId": 21,
+      "barcode": "UCP-BWP-1049",
+      "branch": "Computing & Engineering Wing",
+      "shelfLocation": "Wing A · Rack CS-11",
+      "condition": "New",
+      "status": "Available",
+      "acquiredOn": "2026-12-08"
+    },
+    {
+      "id": 50,
+      "bookId": 22,
+      "barcode": "UCP-BWP-1050",
+      "branch": "Management & Law Collection",
+      "shelfLocation": "Wing C · Rack MG-05",
+      "condition": "New",
+      "status": "Available",
+      "acquiredOn": "2026-12-08"
+    },
+    {
+      "id": 51,
+      "bookId": 22,
+      "barcode": "UCP-BWP-1051",
+      "branch": "Management & Law Collection",
+      "shelfLocation": "Wing C · Rack MG-05",
+      "condition": "New",
+      "status": "Available",
+      "acquiredOn": "2026-12-08"
     }
   ],
   "loans": [
@@ -851,7 +1465,7 @@
     },
     {
       "role": "Librarian",
-      "categoryLabel": "Librarian",
+      "categoryLabel": "Librarian & Administrative Staff",
       "maxActiveLoans": 10,
       "loanDurationDays": 30,
       "maxRenewals": 2,
@@ -861,8 +1475,8 @@
       "currency": "PKR"
     },
     {
-      "role": "Teacher",
-      "categoryLabel": "UCP & Authorized College Faculty",
+      "role": "Faculty",
+      "categoryLabel": "UCP & PGC Faculty Members",
       "maxActiveLoans": 12,
       "loanDurationDays": 60,
       "maxRenewals": 3,
@@ -873,7 +1487,7 @@
     },
     {
       "role": "Student",
-      "categoryLabel": "UCP & Authorized College Students",
+      "categoryLabel": "UCP & PGC Students",
       "maxActiveLoans": 5,
       "loanDurationDays": 14,
       "maxRenewals": 1,
@@ -884,14 +1498,16 @@
     }
   ],
   "settings": {
-    "institutionName": "University of Central Punjab",
+    "institutionName": "University of Central Punjab & Punjab Group of Colleges",
     "campusName": "Bahawalpur Campus",
-    "libraryName": "UCP Bahawalpur Campus – Library Management System",
+    "libraryName": "UCP–PGC Library Services Portal",
     "defaultBranch": "Central Library – Main Hall",
     "branches": [
       "Central Library – Main Hall",
       "Computing & Engineering Wing",
-      "Management & Law Collection"
+      "Management & Law Collection",
+      "PGC College Library – First Year Wing",
+      "PGC College Library – Second Year Wing"
     ],
     "holdExpiryDays": 3,
     "allowSelfRenewal": true,
@@ -900,6 +1516,15 @@
     "currencySymbol": "Rs."
   },
   "auditLogs": [
+    {
+      "id": 6,
+      "actorName": "System Migration Service",
+      "actorRole": "Admin",
+      "eventType": "SCHEMA_MIGRATION_V4",
+      "targetEntity": "DATABASE",
+      "summary": "Migrated database non-destructively to v4 relational schema (institutions, member_categories, departments, college_classes, academic_programmes, academic_profiles, book_institutions, book_programmes).",
+      "createdAt": "2026-12-08T17:28:46.987Z"
+    },
     {
       "id": 5,
       "actorName": "Dr. Tariq Mahmood",
@@ -967,122 +1592,203 @@
   "academicConfig": {
     "ucpProgrammes": [
       {
-        "id": "bs-cs",
+        "id": "bs-business-analytics",
+        "name": "BS Business Analytics",
+        "degreeType": "Undergraduate",
+        "department": "Business Administration",
+        "departmentId": 1,
+        "requiresAcademicYear": false
+      },
+      {
+        "id": "bba",
+        "name": "BBA",
+        "degreeType": "Undergraduate",
+        "department": "Business Administration",
+        "departmentId": 1,
+        "requiresAcademicYear": false
+      },
+      {
+        "id": "bs-accounting-finance",
+        "name": "BS Accounting & Finance",
+        "degreeType": "Undergraduate",
+        "department": "Accounting & Finance",
+        "departmentId": 2,
+        "requiresAcademicYear": false
+      },
+      {
+        "id": "bs-computer-science",
         "name": "BS Computer Science",
         "degreeType": "Undergraduate",
         "department": "Computer Science",
+        "departmentId": 3,
         "requiresAcademicYear": false
       },
       {
-        "id": "bs-se",
-        "name": "BS Software Engineering",
+        "id": "bs-psychology",
+        "name": "BS Psychology",
         "degreeType": "Undergraduate",
-        "department": "Computer Science",
+        "department": "Psychology",
+        "departmentId": 4,
         "requiresAcademicYear": false
       },
       {
-        "id": "bs-it",
-        "name": "BS Information Technology",
-        "degreeType": "Undergraduate",
-        "department": "Computer Science",
-        "requiresAcademicYear": false
-      },
-      {
-        "id": "bs-ai",
-        "name": "BS Artificial Intelligence",
-        "degreeType": "Undergraduate",
-        "department": "Computer Science",
-        "requiresAcademicYear": false
-      },
-      {
-        "id": "bs-ds",
-        "name": "BS Data Science",
-        "degreeType": "Undergraduate",
-        "department": "Computer Science",
-        "requiresAcademicYear": false
-      },
-      {
-        "id": "bba-hons",
-        "name": "BBA (Hons)",
-        "degreeType": "Undergraduate",
-        "department": "Business Administration",
-        "requiresAcademicYear": false
-      },
-      {
-        "id": "bs-af",
-        "name": "BS Accounting & Finance",
-        "degreeType": "Undergraduate",
-        "department": "Business Administration",
-        "requiresAcademicYear": false
-      },
-      {
-        "id": "bs-ee",
-        "name": "BS Electrical Engineering",
-        "degreeType": "Undergraduate",
-        "department": "Electrical Engineering",
-        "requiresAcademicYear": true
-      },
-      {
-        "id": "llb-5yr",
-        "name": "LL.B (5 Years)",
-        "degreeType": "Undergraduate",
-        "department": "Law & Jurisprudence",
-        "requiresAcademicYear": true
-      },
-      {
-        "id": "bs-eng",
-        "name": "BS English Literature & Linguistics",
+        "id": "bs-english",
+        "name": "BS English",
         "degreeType": "Undergraduate",
         "department": "English",
+        "departmentId": 5,
         "requiresAcademicYear": false
       },
       {
-        "id": "bs-biochem",
-        "name": "BS Biochemistry & Biotechnology",
+        "id": "bs-physics",
+        "name": "BS Physics",
         "degreeType": "Undergraduate",
-        "department": "Biological Sciences",
+        "department": "Physics",
+        "departmentId": 6,
         "requiresAcademicYear": false
       },
       {
-        "id": "bs-math",
+        "id": "bs-biochemistry",
+        "name": "BS Biochemistry",
+        "degreeType": "Undergraduate",
+        "department": "Biochemistry & Biotechnology",
+        "departmentId": 7,
+        "requiresAcademicYear": false
+      },
+      {
+        "id": "bs-biotechnology",
+        "name": "BS Biotechnology",
+        "degreeType": "Undergraduate",
+        "department": "Biochemistry & Biotechnology",
+        "departmentId": 7,
+        "requiresAcademicYear": false
+      },
+      {
+        "id": "bs-chemistry",
+        "name": "BS Chemistry",
+        "degreeType": "Undergraduate",
+        "department": "Chemistry",
+        "departmentId": 8,
+        "requiresAcademicYear": false
+      },
+      {
+        "id": "bs-mathematics",
         "name": "BS Mathematics",
         "degreeType": "Undergraduate",
         "department": "Mathematics",
+        "departmentId": 9,
         "requiresAcademicYear": false
       },
       {
-        "id": "bs-econ",
-        "name": "BS Economics",
+        "id": "bs-zoology",
+        "name": "BS Zoology",
         "degreeType": "Undergraduate",
-        "department": "Economics",
+        "department": "Zoology & Biological Sciences",
+        "departmentId": 10,
         "requiresAcademicYear": false
       },
       {
-        "id": "adp-cs",
-        "name": "ADP Computer Science",
+        "id": "adp-psychology",
+        "name": "ADP Psychology",
         "degreeType": "Associate Degree",
-        "department": "Computer Science",
+        "department": "Psychology",
+        "departmentId": 4,
         "requiresAcademicYear": false
       },
       {
-        "id": "adp-ba",
-        "name": "ADP Business Administration",
-        "degreeType": "Associate Degree",
-        "department": "Business Administration",
-        "requiresAcademicYear": false
-      },
-      {
-        "id": "adp-af",
-        "name": "ADP Accounting & Finance",
-        "degreeType": "Associate Degree",
-        "department": "Business Administration",
-        "requiresAcademicYear": false
-      },
-      {
-        "id": "adp-eng",
+        "id": "adp-english",
         "name": "ADP English",
         "degreeType": "Associate Degree",
         "department": "English",
+        "departmentId": 5,
+        "requiresAcademicYear": false
+      },
+      {
+        "id": "adp-business-analytics",
+        "name": "ADP Business Analytics",
+        "degreeType": "Associate Degree",
+        "department": "Business Administration",
+        "departmentId": 1,
+        "requiresAcademicYear": false
+      },
+      {
+        "id": "adp-business-administration",
+        "name": "ADP Business Administration",
+        "degreeType": "Associate Degree",
+        "department": "Business Administration",
+        "departmentId": 1,
+        "requiresAcademicYear": false
+      },
+      {
+        "id": "adp-biotechnology",
+        "name": "ADP Biotechnology",
+        "degreeType": "Associate Degree",
+        "department": "Biochemistry & Biotechnology",
+        "departmentId": 7,
+        "requiresAcademicYear": false
+      },
+      {
+        "id": "adp-accounting-finance",
+        "name": "ADP Accounting & Finance",
+        "degreeType": "Associate Degree",
+        "department": "Accounting & Finance",
+        "departmentId": 2,
+        "requiresAcademicYear": false
+      },
+      {
+        "id": "adp-computer-science",
+        "name": "ADP Computer Science",
+        "degreeType": "Associate Degree",
+        "department": "Computer Science",
+        "departmentId": 3,
+        "requiresAcademicYear": false
+      },
+      {
+        "id": "ads-zoology-botany-chemistry",
+        "name": "ADS Zoology, Botany & Chemistry",
+        "degreeType": "Associate Degree",
+        "department": "Zoology & Biological Sciences",
+        "departmentId": 10,
+        "requiresAcademicYear": false
+      },
+      {
+        "id": "ads-math-a-b-physics",
+        "name": "ADS Mathematics A, Mathematics B & Physics",
+        "degreeType": "Associate Degree",
+        "department": "Mathematics",
+        "departmentId": 9,
+        "requiresAcademicYear": false
+      },
+      {
+        "id": "adp-software-engineering",
+        "name": "ADP Software Engineering",
+        "degreeType": "Associate Degree",
+        "department": "Software Engineering",
+        "departmentId": 11,
+        "requiresAcademicYear": false
+      },
+      {
+        "id": "adp-cyber-security",
+        "name": "ADP Cyber Security",
+        "degreeType": "Associate Degree",
+        "department": "Computer Science",
+        "departmentId": 3,
+        "requiresAcademicYear": false
+      },
+      {
+        "id": "adp-artificial-intelligence",
+        "name": "ADP Artificial Intelligence",
+        "degreeType": "Associate Degree",
+        "department": "Artificial Intelligence & Data Science",
+        "departmentId": 12,
+        "requiresAcademicYear": false
+      },
+      {
+        "id": "adp-data-science",
+        "name": "ADP Data Science",
+        "degreeType": "Associate Degree",
+        "department": "Artificial Intelligence & Data Science",
+        "departmentId": 12,
         "requiresAcademicYear": false
       }
     ],
@@ -1119,5 +1825,894 @@
       "I.Com (Commerce)",
       "FA (Humanities)"
     ]
-  }
+  },
+  "institutions": [
+    {
+      "id": 1,
+      "code": "UCP",
+      "name": "University of Central Punjab",
+      "campusName": "Bahawalpur Campus",
+      "shortLabel": "UCP University",
+      "active": true,
+      "createdAt": "2025-12-08T17:28:46.984Z"
+    },
+    {
+      "id": 2,
+      "code": "PGC",
+      "name": "Punjab Group of Colleges",
+      "campusName": "Bahawalpur Campus",
+      "shortLabel": "PGC College",
+      "active": true,
+      "createdAt": "2025-12-08T17:28:46.984Z"
+    }
+  ],
+  "memberCategories": [
+    {
+      "id": 1,
+      "code": "UCP-STU",
+      "name": "UCP Students",
+      "institutionCode": "UCP",
+      "defaultRole": "Student",
+      "sortOrder": 1
+    },
+    {
+      "id": 2,
+      "code": "UCP-FAC",
+      "name": "UCP Faculty Members",
+      "institutionCode": "UCP",
+      "defaultRole": "Faculty",
+      "sortOrder": 2
+    },
+    {
+      "id": 3,
+      "code": "UCP-ADM",
+      "name": "UCP Administrative Staff",
+      "institutionCode": "UCP",
+      "defaultRole": "Librarian",
+      "sortOrder": 3
+    },
+    {
+      "id": 4,
+      "code": "UCP-OTH",
+      "name": "UCP Other Authorized Staff",
+      "institutionCode": "UCP",
+      "defaultRole": "Librarian",
+      "sortOrder": 4
+    },
+    {
+      "id": 5,
+      "code": "PGC-FY",
+      "name": "PGC First Year Students",
+      "institutionCode": "PGC",
+      "defaultRole": "Student",
+      "sortOrder": 5
+    },
+    {
+      "id": 6,
+      "code": "PGC-SY",
+      "name": "PGC Second Year Students",
+      "institutionCode": "PGC",
+      "defaultRole": "Student",
+      "sortOrder": 6
+    },
+    {
+      "id": 7,
+      "code": "PGC-FAC",
+      "name": "PGC Faculty Members",
+      "institutionCode": "PGC",
+      "defaultRole": "Faculty",
+      "sortOrder": 7
+    },
+    {
+      "id": 8,
+      "code": "PGC-ADM",
+      "name": "PGC Administrative Staff",
+      "institutionCode": "PGC",
+      "defaultRole": "Librarian",
+      "sortOrder": 8
+    }
+  ],
+  "departments": [
+    {
+      "id": 1,
+      "code": "UCP-BA",
+      "name": "Business Administration",
+      "institutionCode": "UCP"
+    },
+    {
+      "id": 2,
+      "code": "UCP-AF",
+      "name": "Accounting & Finance",
+      "institutionCode": "UCP"
+    },
+    {
+      "id": 3,
+      "code": "UCP-CS",
+      "name": "Computer Science",
+      "institutionCode": "UCP"
+    },
+    {
+      "id": 4,
+      "code": "UCP-PSY",
+      "name": "Psychology",
+      "institutionCode": "UCP"
+    },
+    {
+      "id": 5,
+      "code": "UCP-ENG",
+      "name": "English",
+      "institutionCode": "UCP"
+    },
+    {
+      "id": 6,
+      "code": "UCP-PHY",
+      "name": "Physics",
+      "institutionCode": "UCP"
+    },
+    {
+      "id": 7,
+      "code": "UCP-BIO",
+      "name": "Biochemistry & Biotechnology",
+      "institutionCode": "UCP"
+    },
+    {
+      "id": 8,
+      "code": "UCP-CHM",
+      "name": "Chemistry",
+      "institutionCode": "UCP"
+    },
+    {
+      "id": 9,
+      "code": "UCP-MTH",
+      "name": "Mathematics",
+      "institutionCode": "UCP"
+    },
+    {
+      "id": 10,
+      "code": "UCP-ZOO",
+      "name": "Zoology & Biological Sciences",
+      "institutionCode": "UCP"
+    },
+    {
+      "id": 11,
+      "code": "UCP-SE",
+      "name": "Software Engineering",
+      "institutionCode": "UCP"
+    },
+    {
+      "id": 12,
+      "code": "UCP-AI",
+      "name": "Artificial Intelligence & Data Science",
+      "institutionCode": "UCP"
+    },
+    {
+      "id": 13,
+      "code": "UCP-LIB",
+      "name": "Library Administration",
+      "institutionCode": "UCP"
+    },
+    {
+      "id": 14,
+      "code": "UCP-OPS",
+      "name": "Central Library Operations",
+      "institutionCode": "UCP"
+    },
+    {
+      "id": 15,
+      "code": "UCP-EE",
+      "name": "Electrical Engineering",
+      "institutionCode": "UCP"
+    },
+    {
+      "id": 16,
+      "code": "PGC-PE",
+      "name": "Pre-Engineering",
+      "institutionCode": "PGC"
+    },
+    {
+      "id": 17,
+      "code": "PGC-PM",
+      "name": "Pre-Medical",
+      "institutionCode": "PGC"
+    },
+    {
+      "id": 18,
+      "code": "PGC-ICS",
+      "name": "Computer Science (ICS)",
+      "institutionCode": "PGC"
+    },
+    {
+      "id": 19,
+      "code": "PGC-COM",
+      "name": "Commerce (I.Com)",
+      "institutionCode": "PGC"
+    },
+    {
+      "id": 20,
+      "code": "PGC-HUM",
+      "name": "Humanities (FA)",
+      "institutionCode": "PGC"
+    },
+    {
+      "id": 21,
+      "code": "PGC-MTH",
+      "name": "Mathematics",
+      "institutionCode": "PGC"
+    },
+    {
+      "id": 22,
+      "code": "PGC-ADM",
+      "name": "College Administration",
+      "institutionCode": "PGC"
+    }
+  ],
+  "collegeClasses": [
+    {
+      "id": 1,
+      "name": "First Year",
+      "institutionCode": "PGC",
+      "sortOrder": 1
+    },
+    {
+      "id": 2,
+      "name": "Second Year",
+      "institutionCode": "PGC",
+      "sortOrder": 2
+    }
+  ],
+  "academicProgrammes": [
+    {
+      "id": "bs-business-analytics",
+      "name": "BS Business Analytics",
+      "degreeType": "Undergraduate",
+      "department": "Business Administration",
+      "departmentId": 1,
+      "requiresAcademicYear": false
+    },
+    {
+      "id": "bba",
+      "name": "BBA",
+      "degreeType": "Undergraduate",
+      "department": "Business Administration",
+      "departmentId": 1,
+      "requiresAcademicYear": false
+    },
+    {
+      "id": "bs-accounting-finance",
+      "name": "BS Accounting & Finance",
+      "degreeType": "Undergraduate",
+      "department": "Accounting & Finance",
+      "departmentId": 2,
+      "requiresAcademicYear": false
+    },
+    {
+      "id": "bs-computer-science",
+      "name": "BS Computer Science",
+      "degreeType": "Undergraduate",
+      "department": "Computer Science",
+      "departmentId": 3,
+      "requiresAcademicYear": false
+    },
+    {
+      "id": "bs-psychology",
+      "name": "BS Psychology",
+      "degreeType": "Undergraduate",
+      "department": "Psychology",
+      "departmentId": 4,
+      "requiresAcademicYear": false
+    },
+    {
+      "id": "bs-english",
+      "name": "BS English",
+      "degreeType": "Undergraduate",
+      "department": "English",
+      "departmentId": 5,
+      "requiresAcademicYear": false
+    },
+    {
+      "id": "bs-physics",
+      "name": "BS Physics",
+      "degreeType": "Undergraduate",
+      "department": "Physics",
+      "departmentId": 6,
+      "requiresAcademicYear": false
+    },
+    {
+      "id": "bs-biochemistry",
+      "name": "BS Biochemistry",
+      "degreeType": "Undergraduate",
+      "department": "Biochemistry & Biotechnology",
+      "departmentId": 7,
+      "requiresAcademicYear": false
+    },
+    {
+      "id": "bs-biotechnology",
+      "name": "BS Biotechnology",
+      "degreeType": "Undergraduate",
+      "department": "Biochemistry & Biotechnology",
+      "departmentId": 7,
+      "requiresAcademicYear": false
+    },
+    {
+      "id": "bs-chemistry",
+      "name": "BS Chemistry",
+      "degreeType": "Undergraduate",
+      "department": "Chemistry",
+      "departmentId": 8,
+      "requiresAcademicYear": false
+    },
+    {
+      "id": "bs-mathematics",
+      "name": "BS Mathematics",
+      "degreeType": "Undergraduate",
+      "department": "Mathematics",
+      "departmentId": 9,
+      "requiresAcademicYear": false
+    },
+    {
+      "id": "bs-zoology",
+      "name": "BS Zoology",
+      "degreeType": "Undergraduate",
+      "department": "Zoology & Biological Sciences",
+      "departmentId": 10,
+      "requiresAcademicYear": false
+    },
+    {
+      "id": "adp-psychology",
+      "name": "ADP Psychology",
+      "degreeType": "Associate Degree",
+      "department": "Psychology",
+      "departmentId": 4,
+      "requiresAcademicYear": false
+    },
+    {
+      "id": "adp-english",
+      "name": "ADP English",
+      "degreeType": "Associate Degree",
+      "department": "English",
+      "departmentId": 5,
+      "requiresAcademicYear": false
+    },
+    {
+      "id": "adp-business-analytics",
+      "name": "ADP Business Analytics",
+      "degreeType": "Associate Degree",
+      "department": "Business Administration",
+      "departmentId": 1,
+      "requiresAcademicYear": false
+    },
+    {
+      "id": "adp-business-administration",
+      "name": "ADP Business Administration",
+      "degreeType": "Associate Degree",
+      "department": "Business Administration",
+      "departmentId": 1,
+      "requiresAcademicYear": false
+    },
+    {
+      "id": "adp-biotechnology",
+      "name": "ADP Biotechnology",
+      "degreeType": "Associate Degree",
+      "department": "Biochemistry & Biotechnology",
+      "departmentId": 7,
+      "requiresAcademicYear": false
+    },
+    {
+      "id": "adp-accounting-finance",
+      "name": "ADP Accounting & Finance",
+      "degreeType": "Associate Degree",
+      "department": "Accounting & Finance",
+      "departmentId": 2,
+      "requiresAcademicYear": false
+    },
+    {
+      "id": "adp-computer-science",
+      "name": "ADP Computer Science",
+      "degreeType": "Associate Degree",
+      "department": "Computer Science",
+      "departmentId": 3,
+      "requiresAcademicYear": false
+    },
+    {
+      "id": "ads-zoology-botany-chemistry",
+      "name": "ADS Zoology, Botany & Chemistry",
+      "degreeType": "Associate Degree",
+      "department": "Zoology & Biological Sciences",
+      "departmentId": 10,
+      "requiresAcademicYear": false
+    },
+    {
+      "id": "ads-math-a-b-physics",
+      "name": "ADS Mathematics A, Mathematics B & Physics",
+      "degreeType": "Associate Degree",
+      "department": "Mathematics",
+      "departmentId": 9,
+      "requiresAcademicYear": false
+    },
+    {
+      "id": "adp-software-engineering",
+      "name": "ADP Software Engineering",
+      "degreeType": "Associate Degree",
+      "department": "Software Engineering",
+      "departmentId": 11,
+      "requiresAcademicYear": false
+    },
+    {
+      "id": "adp-cyber-security",
+      "name": "ADP Cyber Security",
+      "degreeType": "Associate Degree",
+      "department": "Computer Science",
+      "departmentId": 3,
+      "requiresAcademicYear": false
+    },
+    {
+      "id": "adp-artificial-intelligence",
+      "name": "ADP Artificial Intelligence",
+      "degreeType": "Associate Degree",
+      "department": "Artificial Intelligence & Data Science",
+      "departmentId": 12,
+      "requiresAcademicYear": false
+    },
+    {
+      "id": "adp-data-science",
+      "name": "ADP Data Science",
+      "degreeType": "Associate Degree",
+      "department": "Artificial Intelligence & Data Science",
+      "departmentId": 12,
+      "requiresAcademicYear": false
+    }
+  ],
+  "bookInstitutions": [
+    {
+      "bookId": 1,
+      "institutionId": 1
+    },
+    {
+      "bookId": 2,
+      "institutionId": 1
+    },
+    {
+      "bookId": 3,
+      "institutionId": 1
+    },
+    {
+      "bookId": 4,
+      "institutionId": 1
+    },
+    {
+      "bookId": 5,
+      "institutionId": 1
+    },
+    {
+      "bookId": 5,
+      "institutionId": 2
+    },
+    {
+      "bookId": 6,
+      "institutionId": 1
+    },
+    {
+      "bookId": 7,
+      "institutionId": 1
+    },
+    {
+      "bookId": 8,
+      "institutionId": 1
+    },
+    {
+      "bookId": 9,
+      "institutionId": 1
+    },
+    {
+      "bookId": 10,
+      "institutionId": 1
+    },
+    {
+      "bookId": 11,
+      "institutionId": 1
+    },
+    {
+      "bookId": 11,
+      "institutionId": 2
+    },
+    {
+      "bookId": 12,
+      "institutionId": 1
+    },
+    {
+      "bookId": 12,
+      "institutionId": 2
+    },
+    {
+      "bookId": 13,
+      "institutionId": 2
+    },
+    {
+      "bookId": 14,
+      "institutionId": 2
+    },
+    {
+      "bookId": 15,
+      "institutionId": 2
+    },
+    {
+      "bookId": 16,
+      "institutionId": 2
+    },
+    {
+      "bookId": 17,
+      "institutionId": 2
+    },
+    {
+      "bookId": 18,
+      "institutionId": 2
+    },
+    {
+      "bookId": 19,
+      "institutionId": 1
+    },
+    {
+      "bookId": 20,
+      "institutionId": 1
+    },
+    {
+      "bookId": 20,
+      "institutionId": 2
+    },
+    {
+      "bookId": 21,
+      "institutionId": 1
+    },
+    {
+      "bookId": 22,
+      "institutionId": 1
+    }
+  ],
+  "bookProgrammes": [
+    {
+      "bookId": 1,
+      "programmeId": "bs-computer-science"
+    },
+    {
+      "bookId": 1,
+      "programmeId": "adp-computer-science"
+    },
+    {
+      "bookId": 1,
+      "programmeId": "adp-software-engineering"
+    },
+    {
+      "bookId": 1,
+      "programmeId": "adp-artificial-intelligence"
+    },
+    {
+      "bookId": 1,
+      "programmeId": "adp-cyber-security"
+    },
+    {
+      "bookId": 1,
+      "programmeId": "adp-data-science"
+    },
+    {
+      "bookId": 2,
+      "programmeId": "bs-computer-science"
+    },
+    {
+      "bookId": 2,
+      "programmeId": "adp-computer-science"
+    },
+    {
+      "bookId": 2,
+      "programmeId": "adp-software-engineering"
+    },
+    {
+      "bookId": 2,
+      "programmeId": "adp-artificial-intelligence"
+    },
+    {
+      "bookId": 2,
+      "programmeId": "adp-cyber-security"
+    },
+    {
+      "bookId": 2,
+      "programmeId": "adp-data-science"
+    },
+    {
+      "bookId": 3,
+      "programmeId": "bs-computer-science"
+    },
+    {
+      "bookId": 3,
+      "programmeId": "adp-computer-science"
+    },
+    {
+      "bookId": 3,
+      "programmeId": "adp-software-engineering"
+    },
+    {
+      "bookId": 3,
+      "programmeId": "adp-artificial-intelligence"
+    },
+    {
+      "bookId": 3,
+      "programmeId": "adp-cyber-security"
+    },
+    {
+      "bookId": 3,
+      "programmeId": "adp-data-science"
+    },
+    {
+      "bookId": 4,
+      "programmeId": "bs-computer-science"
+    },
+    {
+      "bookId": 4,
+      "programmeId": "adp-computer-science"
+    },
+    {
+      "bookId": 4,
+      "programmeId": "adp-software-engineering"
+    },
+    {
+      "bookId": 4,
+      "programmeId": "adp-artificial-intelligence"
+    },
+    {
+      "bookId": 4,
+      "programmeId": "adp-cyber-security"
+    },
+    {
+      "bookId": 4,
+      "programmeId": "adp-data-science"
+    },
+    {
+      "bookId": 5,
+      "programmeId": "bs-mathematics"
+    },
+    {
+      "bookId": 5,
+      "programmeId": "ads-math-a-b-physics"
+    },
+    {
+      "bookId": 5,
+      "programmeId": "bs-computer-science"
+    },
+    {
+      "bookId": 5,
+      "programmeId": "adp-data-science"
+    },
+    {
+      "bookId": 6,
+      "programmeId": "bs-physics"
+    },
+    {
+      "bookId": 6,
+      "programmeId": "ads-math-a-b-physics"
+    },
+    {
+      "bookId": 7,
+      "programmeId": "bs-physics"
+    },
+    {
+      "bookId": 7,
+      "programmeId": "ads-math-a-b-physics"
+    },
+    {
+      "bookId": 8,
+      "programmeId": "bba"
+    },
+    {
+      "bookId": 8,
+      "programmeId": "bs-accounting-finance"
+    },
+    {
+      "bookId": 8,
+      "programmeId": "bs-business-analytics"
+    },
+    {
+      "bookId": 8,
+      "programmeId": "adp-business-administration"
+    },
+    {
+      "bookId": 8,
+      "programmeId": "adp-accounting-finance"
+    },
+    {
+      "bookId": 8,
+      "programmeId": "adp-business-analytics"
+    },
+    {
+      "bookId": 9,
+      "programmeId": "bba"
+    },
+    {
+      "bookId": 9,
+      "programmeId": "bs-accounting-finance"
+    },
+    {
+      "bookId": 9,
+      "programmeId": "bs-business-analytics"
+    },
+    {
+      "bookId": 9,
+      "programmeId": "adp-business-administration"
+    },
+    {
+      "bookId": 9,
+      "programmeId": "adp-accounting-finance"
+    },
+    {
+      "bookId": 9,
+      "programmeId": "adp-business-analytics"
+    },
+    {
+      "bookId": 10,
+      "programmeId": "bs-physics"
+    },
+    {
+      "bookId": 10,
+      "programmeId": "ads-math-a-b-physics"
+    },
+    {
+      "bookId": 12,
+      "programmeId": "bs-biochemistry"
+    },
+    {
+      "bookId": 12,
+      "programmeId": "bs-biotechnology"
+    },
+    {
+      "bookId": 12,
+      "programmeId": "bs-zoology"
+    },
+    {
+      "bookId": 12,
+      "programmeId": "adp-biotechnology"
+    },
+    {
+      "bookId": 12,
+      "programmeId": "ads-zoology-botany-chemistry"
+    },
+    {
+      "bookId": 19,
+      "programmeId": "adp-artificial-intelligence"
+    },
+    {
+      "bookId": 19,
+      "programmeId": "bs-computer-science"
+    },
+    {
+      "bookId": 19,
+      "programmeId": "adp-data-science"
+    },
+    {
+      "bookId": 20,
+      "programmeId": "bs-psychology"
+    },
+    {
+      "bookId": 20,
+      "programmeId": "adp-psychology"
+    },
+    {
+      "bookId": 21,
+      "programmeId": "adp-cyber-security"
+    },
+    {
+      "bookId": 21,
+      "programmeId": "bs-computer-science"
+    },
+    {
+      "bookId": 21,
+      "programmeId": "adp-software-engineering"
+    },
+    {
+      "bookId": 22,
+      "programmeId": "bs-business-analytics"
+    },
+    {
+      "bookId": 22,
+      "programmeId": "adp-business-analytics"
+    },
+    {
+      "bookId": 22,
+      "programmeId": "bba"
+    },
+    {
+      "bookId": 22,
+      "programmeId": "adp-business-administration"
+    }
+  ],
+  "academicProfiles": [
+    {
+      "userId": 1,
+      "institutionId": 1,
+      "memberCategoryId": 3,
+      "departmentId": 13,
+      "programmeId": null,
+      "collegeClassId": null,
+      "campus": "Bahawalpur Campus",
+      "designation": "Chief Librarian & System Administrator",
+      "employeeId": "BWP-EMP-2019-001"
+    },
+    {
+      "userId": 2,
+      "institutionId": 1,
+      "memberCategoryId": 3,
+      "departmentId": 14,
+      "programmeId": null,
+      "collegeClassId": null,
+      "campus": "Bahawalpur Campus",
+      "designation": "Senior Librarian",
+      "employeeId": "BWP-EMP-2021-014"
+    },
+    {
+      "userId": 3,
+      "institutionId": 1,
+      "memberCategoryId": 2,
+      "departmentId": 3,
+      "programmeId": null,
+      "collegeClassId": null,
+      "campus": "Bahawalpur Campus",
+      "designation": "Professor",
+      "employeeId": "BWP-FAC-2020-104"
+    },
+    {
+      "userId": 4,
+      "institutionId": 1,
+      "memberCategoryId": 1,
+      "departmentId": 3,
+      "programmeId": "bs-computer-science",
+      "collegeClassId": null,
+      "degreeType": "Undergraduate",
+      "semester": "Semester 6",
+      "academicYear": "3rd Year",
+      "campus": "Bahawalpur Campus"
+    },
+    {
+      "userId": 5,
+      "institutionId": 1,
+      "memberCategoryId": 1,
+      "departmentId": 6,
+      "programmeId": "bs-physics",
+      "collegeClassId": null,
+      "degreeType": "Undergraduate",
+      "semester": "Semester 4",
+      "academicYear": "2nd Year",
+      "campus": "Bahawalpur Campus"
+    },
+    {
+      "userId": 6,
+      "institutionId": 2,
+      "memberCategoryId": 5,
+      "departmentId": 16,
+      "programmeId": null,
+      "collegeClassId": 1,
+      "academicYear": "2025-2026",
+      "subjectGroup": "F.Sc (Pre-Engineering)",
+      "campus": "Punjab College Bahawalpur Campus"
+    },
+    {
+      "userId": 7,
+      "institutionId": 2,
+      "memberCategoryId": 7,
+      "departmentId": 21,
+      "programmeId": null,
+      "collegeClassId": null,
+      "campus": "Punjab College Bahawalpur Campus",
+      "designation": "Lecturer",
+      "employeeId": "PGC-FAC-2022-209"
+    },
+    {
+      "userId": 8,
+      "institutionId": 1,
+      "memberCategoryId": 1,
+      "departmentId": 1,
+      "programmeId": "bba",
+      "collegeClassId": null,
+      "degreeType": "Undergraduate",
+      "semester": "Semester 5",
+      "academicYear": "3rd Year",
+      "campus": "Bahawalpur Campus"
+    }
+  ]
 }

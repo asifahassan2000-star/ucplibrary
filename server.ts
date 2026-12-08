@@ -9,7 +9,7 @@ import {
   extractSmartSearchFilters,
   generatePersonalizedRecommendations,
 } from './server/gemini.ts';
-import type { Role } from './src/types/library.ts';
+import type { InstitutionCode, Role } from './src/types/library.ts';
 
 interface AuthedRequest extends Request {
   authUser?: { uid: number; role: Role };
@@ -132,7 +132,7 @@ async function startServer() {
 
   // Health check
   app.get('/api/health', (_req, res) => {
-    res.json({ status: 'ok', service: 'ulms-enterprise' });
+    res.json({ status: 'ok', service: 'ucp-pgc-library-portal' });
   });
 
   // 1. Auth Routes
@@ -200,9 +200,23 @@ async function startServer() {
     });
   });
 
-  // 1b. Admin-Only Overview Route
+  // 1b. Admin-Only Overview & Institutions Routes
   app.get('/api/admin/overview', requireAuth, requireRoles('Admin'), (_req, res) => {
     res.json(db.getAdminOverview());
+  });
+
+  app.get('/api/institutions', requireAuth, (_req, res) => {
+    res.json(db.getInstitutionDirectory());
+  });
+
+  app.post('/api/institutions/departments', requireAuth, requireRoles('Admin'), (req: AuthedRequest, res) => {
+    try {
+      const { name, institutionCode } = req.body as { name: string; institutionCode: InstitutionCode };
+      const department = db.addDepartment(req.authUser!.uid, { name, institutionCode });
+      res.status(201).json({ department });
+    } catch (err) {
+      res.status(400).json({ error: (err as Error).message });
+    }
   });
 
   // 2. Dashboard
@@ -276,6 +290,15 @@ async function startServer() {
     try {
       const { status } = req.body as { status: 'Active' | 'Suspended' | 'Archived' };
       const member = db.updateMemberStatus(req.authUser!.uid, Number(req.params.id), status);
+      res.json({ member });
+    } catch (err) {
+      res.status(400).json({ error: (err as Error).message });
+    }
+  });
+
+  app.patch('/api/members/:id/academic', requireAuth, requireRoles('Admin', 'Librarian'), (req: AuthedRequest, res) => {
+    try {
+      const member = db.updateMemberAcademicProfile(req.authUser!.uid, Number(req.params.id), req.body);
       res.json({ member });
     } catch (err) {
       res.status(400).json({ error: (err as Error).message });
@@ -419,7 +442,7 @@ async function startServer() {
     }
   });
 
-  // 10. Server-Side Gemini AI Routes
+  // 10. Server-Side Gemini AI Routes (Collection & Institution Aware)
   app.post('/api/ai/assistant', requireAuth, async (req: AuthedRequest, res) => {
     try {
       const { message, history } = req.body as {
@@ -431,13 +454,22 @@ async function startServer() {
         return;
       }
       const user = db.getUserById(req.authUser!.uid)!;
+      const permittedCatalog = db.getPermittedCatalogForUser(user.id);
       const result = await askLibraryAssistant({
         message: message.trim(),
         history: Array.isArray(history) ? history : [],
-        catalog: db.getBooksWithAvailability(false),
+        catalog: permittedCatalog,
         policies: db.getPolicies(),
-        userRole: user.role,
-        department: user.department,
+        userProfile: {
+          role: user.role,
+          memberCategory: user.memberCategory,
+          institution: user.institution,
+          department: user.department,
+          programme: user.programme,
+          semester: user.semester,
+          collegeClass: user.collegeClass,
+          subjectGroup: user.subjectGroup,
+        },
       });
       res.json(result);
     } catch (err) {
@@ -452,28 +484,75 @@ async function startServer() {
         res.status(400).json({ error: 'Search query cannot be empty.' });
         return;
       }
-      const catalog = db.getBooksWithAvailability(false);
+      const catalog = db.getPermittedCatalogForUser(req.authUser!.uid);
       const categories = Array.from(new Set(catalog.map((b) => b.category)));
-      const filters = await extractSmartSearchFilters({ query: query.trim(), categories });
+      const programmeNames = db.getAcademicConfig().ucpProgrammes.map((p) => p.name);
+      const filters = await extractSmartSearchFilters({
+        query: query.trim(),
+        categories,
+        programmeNames,
+      });
 
-      const kwList = filters.keywords.map((k) => k.toLowerCase()).filter(Boolean);
-      const scored = catalog
-        .filter((b) => {
-          if (filters.category && b.category !== filters.category) return false;
-          if (filters.minYear && b.publicationYear < filters.minYear) return false;
-          if (filters.availableOnly && b.availableCopies === 0) return false;
-          return true;
-        })
+      const structuredMatches = catalog.filter((b) => {
+        if (filters.institution && !b.institutionCodes.includes(filters.institution)) return false;
+        if (filters.collegeClass && b.collegeClass !== filters.collegeClass) return false;
+        if (filters.degreeType && b.degreeType !== filters.degreeType) return false;
+        if (filters.programme && !b.programmeNames.includes(filters.programme)) return false;
+        if (filters.collectionType === 'Faculty Reference' && !b.isFacultyReference) return false;
+        if (filters.collectionType === 'Research & Reference' && !b.isResearchReference) return false;
+        if (filters.collectionType === 'General Academic' && !b.isGeneral) return false;
+        if (filters.category && b.category !== filters.category) return false;
+        if (filters.minYear && b.publicationYear < filters.minYear) return false;
+        if (filters.availableOnly && b.availableCopies === 0) return false;
+        return true;
+      });
+
+      const stopWords = new Set(['book', 'books', 'find', 'search', 'for', 'textbook', 'textbooks', 'reference']);
+      const kwList = filters.keywords
+        .map((k) => k.toLowerCase().trim())
+        .filter((k) => k && !stopWords.has(k));
+
+      const scored = structuredMatches
         .map((b) => {
-          const hay = `${b.title} ${b.authors} ${b.category} ${b.summary}`.toLowerCase();
+          const hay = [
+            b.title,
+            b.authors,
+            b.subject || '',
+            b.category,
+            b.isbn13,
+            b.summary,
+            b.collegeClass || '',
+            b.degreeType || '',
+            b.institutionCodes.join(' '),
+            b.programmeNames.join(' '),
+          ]
+            .join(' ')
+            .toLowerCase();
           const score = kwList.reduce((acc, kw) => acc + (hay.includes(kw) ? 1 : 0), 0);
           return { book: b, score };
         })
-        .filter((item) => (kwList.length === 0 ? true : item.score > 0))
-        .sort((a, b) => b.score - a.score)
-        .map((item) => item.book);
+        .sort((a, b) => b.score - a.score);
 
-      res.json({ filters, results: scored });
+      const hasStructuredFilter = Boolean(
+        filters.institution ||
+          filters.collegeClass ||
+          filters.degreeType ||
+          filters.programme ||
+          filters.collectionType ||
+          filters.category
+      );
+
+      const matchedByKeyword = scored.filter((item) => item.score > 0).map((item) => item.book);
+      const finalResults =
+        kwList.length === 0
+          ? scored.map((i) => i.book)
+          : matchedByKeyword.length > 0
+            ? matchedByKeyword
+            : hasStructuredFilter
+              ? scored.map((i) => i.book)
+              : [];
+
+      res.json({ filters, results: finalResults });
     } catch (err) {
       res.status(502).json({ error: (err as Error).message || 'Smart Search unavailable.' });
     }
@@ -483,10 +562,9 @@ async function startServer() {
     try {
       const user = db.getUserById(req.authUser!.uid)!;
       const borrowedTitles = db.getPatronLoanHistoryTitles(user.id);
-      const catalog = db.getBooksWithAvailability(false);
+      const catalog = db.getPermittedCatalogForUser(user.id);
       const recommendations = await generatePersonalizedRecommendations({
-        department: user.department,
-        memberCategory: user.memberCategory,
+        user,
         borrowedTitles,
         catalog,
       });
@@ -513,7 +591,7 @@ async function startServer() {
 
   const port = Number(process.env.PORT) || 3000;
   app.listen(port, '0.0.0.0', () => {
-    console.log(`University Library Management System running on http://0.0.0.0:${port}`);
+    console.log(`UCP–PGC Library Services Portal running on http://0.0.0.0:${port}`);
   });
 }
 
